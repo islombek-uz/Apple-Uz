@@ -1,0 +1,504 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Apple Store 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 05:00+00\n"
+"PO-Revision-Date: 2026-11-25 05:00+00\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"\n"
+
+msgid APPLE STORE · PREMIUM TEXNOLOGIYA
+msgstr APPLE STORE · PREMIUM TEXNOLOGIYA
+
+msgid Apple Store
+msgstr Apple Store
+
+msgid Apple Store advantages
+msgstr Apple Store advantages
+
+msgid Apple Store tanlovi
+msgstr Apple Store tanlovi
+
+msgid Apple Store · Buyurtma
+msgstr Apple Store · Buyurtma
+
+msgid Apple Store · Kolleksiya
+msgstr Apple Store · Kolleksiya
+
+msgid Apple Store — qurilmalarni kashf eting
+msgstr Apple Store — qurilmalarni kashf eting
+
+msgid Apple bosh sahifa
+msgstr Apple bosh sahifa
+
+msgid Apple hisobi
+msgstr Apple hisobi
+
+msgid Apple mahsulotlari. Katta g’oyalar uchun.
+msgstr Apple mahsulotlari. Katta g’oyalar uchun.
+
+msgid Apple — o'zingizga mosini toping
+msgstr Apple — o'zingizga mosini toping
+
+msgid Asosiy ma'lumotlar
+msgstr Asosiy ma'lumotlar
+
+msgid Asosiy navigatsiya
+msgstr Asosiy navigatsiya
+
+msgid Barcha huquqlar himoyalangan.
+msgstr Barcha huquqlar himoyalangan.
+
+msgid Barcha kategoriyalar
+msgstr Barcha kategoriyalar
+
+msgid Barcha mahsulotlar
+msgstr Barcha mahsulotlar
+
+msgid Batafsil
+msgstr Batafsil
+
+msgid Batafsil ko'rish
+msgstr Batafsil ko'rish
+
+msgid Bekor qilindi
+msgstr Bekor qilindi
+
+msgid Bepul yetkazib berish · Qulay to'lov
+msgstr Bepul yetkazib berish · Qulay to'lov
+
+msgid Bir qadam qoldi.
+msgstr Bir qadam qoldi.
+
+msgid Bir sozlama qoldi.
+msgstr Bir sozlama qoldi.
+
+msgid Biror mahsulot tanlang — buyurtmalaringiz shu yerda sana va holati bilan ko'rinadi.
+msgstr Biror mahsulot tanlang — buyurtmalaringiz shu yerda sana va holati bilan ko'rinadi.
+
+msgid Boshqa manzil kiriting
+msgstr Boshqa manzil kiriting
+
+msgid Boshqa nom yoki toifani qidirib ko'ring.
+msgstr Boshqa nom yoki toifani qidirib ko'ring.
+
+msgid BotFather'dan olingan bot ID/tokenni kiriting va BotFather'da domenni ro'yxatdan o'tkazing.
+msgstr BotFather'dan olingan bot ID/tokenni kiriting va BotFather'da domenni ro'yxatdan o'tkazing.
+
+msgid Brand hero section
+msgstr Brand hero section
+
+msgid Brand metrics
+msgstr Brand metrics
+
+msgid Buyurtma
+msgstr Buyurtma
+
+msgid Buyurtmani tasdiqlash
+msgstr Buyurtmani tasdiqlash
+
+msgid Chiqish
+msgstr Chiqish
+
+msgid Client secret'ni chatga yoki frontend kodiga joylamang. `.env` Git'ga qo'shilmaydi.
+msgstr Client secret'ni chatga yoki frontend kodiga joylamang. `.env` Git'ga qo'shilmaydi.
+
+msgid Do'kon
+msgstr Do'kon
+
+msgid Do'konga qaytish
+msgstr Do'konga qaytish
+
+msgid Email ko'rsatilmagan
+msgstr Email ko'rsatilmagan
+
+msgid Email manzili
+msgstr Email manzili
+
+msgid Email noto'g'ri?
+msgstr Email noto'g'ri?
+
+msgid Email yuborish sozlanmagan: sinov kodi server terminalida ko'rinadi, inboxga yuborilmaydi.
+msgstr Email yuborish sozlanmagan: sinov kodi server terminalida ko'rinadi, inboxga yuborilmaydi.
+
+msgid Emailingizni tasdiqlang.
+msgstr Emailingizni tasdiqlang.
+
+msgid Emailni o'zgartirish
+msgstr Emailni o'zgartirish
+
+msgid Emailni qayta kiritish
+msgstr Emailni qayta kiritish
+
+msgid Emailni tasdiqlash — Apple
+msgstr Emailni tasdiqlash — Apple
+
+msgid Fast delivery
+msgstr Fast delivery
+
+msgid Filtrlash
+msgstr Filtrlash
+
+msgid Foydalanuvchi rasmi
+msgstr Foydalanuvchi rasmi
+
+msgid Google orqali davom etish
+msgstr Google orqali davom etish
+
+msgid Hammasi
+msgstr Hammasi
+
+msgid Har bir mahsulot ishlash, qulaylik va estetikani bir joyga birlashtiradi.
+msgstr Har bir mahsulot ishlash, qulaylik va estetikani bir joyga birlashtiradi.
+
+msgid Hisob yaratish
+msgstr Hisob yaratish
+
+msgid Hisob yaratish — Apple
+msgstr Hisob yaratish — Apple
+
+msgid Hisob yaratish. Email manzilingizga tasdiqlash kodi yuboramiz.
+msgstr Hisob yaratish. Email manzilingizga tasdiqlash kodi yuboramiz.
+
+msgid Hisobga kirish
+msgstr Hisobga kirish
+
+msgid Hisobga kirish — Apple
+msgstr Hisobga kirish — Apple
+
+msgid Hisobim
+msgstr Hisobim
+
+msgid Hisobim — Apple
+msgstr Hisobim — Apple
+
+msgid Hisobimga o'tish
+msgstr Hisobimga o'tish
+
+msgid Hisobingiz bormi?
+msgstr Hisobingiz bormi?
+
+msgid Hisobingiz emailini kiriting. Agar manzil hisobga bog'langan bo'lsa, unga tasdiqlash kodi yuboramiz.
+msgstr Hisobingiz emailini kiriting. Agar manzil hisobga bog'langan bo'lsa, unga tasdiqlash kodi yuboramiz.
+
+msgid Hisobingizga kiring
+msgstr Hisobingizga kiring
+
+msgid Hisobingizni boshqaring
+msgstr Hisobingizni boshqaring
+
+msgid Hozircha xaridlar yo'q
+msgstr Hozircha xaridlar yo'q
+
+msgid Jami
+msgstr Jami
+
+msgid Jami xarid
+msgstr Jami xarid
+
+msgid Jami:
+msgstr Jami:
+
+msgid Joriy rasmini o'chirish
+msgstr Joriy rasmini o'chirish
+
+msgid Kashf qilishga arziydi.
+msgstr Kashf qilishga arziydi.
+
+msgid Katalogdan mahsulot nomi bo'yicha qidiring.
+msgstr Katalogdan mahsulot nomi bo'yicha qidiring.
+
+msgid Katalogni ko'rish
+msgstr Katalogni ko'rish
+
+msgid Kategoriya
+msgstr Kategoriya
+
+msgid Keldi
+msgstr Keldi
+
+msgid Kiring yoki yangi hisob yarating.
+msgstr Kiring yoki yangi hisob yarating.
+
+msgid Kirish
+msgstr Kirish
+
+msgid Kirish sahifasiga qaytish
+msgstr Kirish sahifasiga qaytish
+
+msgid Kirishga qaytish
+msgstr Kirishga qaytish
+
+msgid Ko'rsatilmagan
+msgstr Ko'rsatilmagan
+
+msgid Kutilmoqda
+msgstr Kutilmoqda
+
+msgid Mahsulot haqida
+msgstr Mahsulot haqida
+
+msgid Mahsulot qidirish
+msgstr Mahsulot qidirish
+
+msgid Mahsulot toifalari
+msgstr Mahsulot toifalari
+
+msgid Mahsulot topilmadi
+msgstr Mahsulot topilmadi
+
+msgid Mahsulotlar
+msgstr Mahsulotlar
+
+msgid Mahsulotlar — Apple Store
+msgstr Mahsulotlar — Apple Store
+
+msgid Mahsulotlarni expertlar tavsiyasi bilan tanlash, topish va xarid qilish osonroq.
+msgstr Mahsulotlarni expertlar tavsiyasi bilan tanlash, topish va xarid qilish osonroq.
+
+msgid Mahsulotlarni ko'rish
+msgstr Mahsulotlarni ko'rish
+
+msgid Mahsulotni qayta savatga qo'shing.
+msgstr Mahsulotni qayta savatga qo'shing.
+
+msgid Mavjud bo'lmagan mahsulot
+msgstr Mavjud bo'lmagan mahsulot
+
+msgid Menyuni ochish
+msgstr Menyuni ochish
+
+msgid Miqdor 1 dan 99 gacha bo'lishi kerak.
+msgstr Miqdor 1 dan 99 gacha bo'lishi kerak.
+
+msgid Model
+msgstr Model
+
+msgid Muhim jihatlari
+msgstr Muhim jihatlari
+
+msgid Narx
+msgstr Narx
+
+msgid New
+msgstr New
+
+msgid O'chirish
+msgstr O'chirish
+
+msgid O'zingizga mosini toping.
+msgstr O'zingizga mosini toping.
+
+msgid Oxirgi xarid
+msgstr Oxirgi xarid
+
+msgid Parolni esladingizmi?
+msgstr Parolni esladingizmi?
+
+msgid Parolni tiklash — Apple
+msgstr Parolni tiklash — Apple
+
+msgid Parolni tiklash.
+msgstr Parolni tiklash.
+
+msgid Parolni unutdingizmi?
+msgstr Parolni unutdingizmi?
+
+msgid Parolni yangilash
+msgstr Parolni yangilash
+
+msgid Premium xayriya
+msgstr Premium xayriya
+
+msgid ProMotion • A18 • Titanium
+msgstr ProMotion • A18 • Titanium
+
+msgid Qayta ro'yxatdan o'ting
+msgstr Qayta ro'yxatdan o'ting
+
+msgid Qidirish
+msgstr Qidirish
+
+msgid Qidiruv yoki kategoriya filtrini o'zgartirib ko'ring.
+msgstr Qidiruv yoki kategoriya filtrini o'zgartirib ko'ring.
+
+msgid Qisqa tavsif
+msgstr Qisqa tavsif
+
+msgid Qurilmalarni solishtiring
+msgstr Qurilmalarni solishtiring
+
+msgid Rang
+msgstr Rang
+
+msgid Ro'yxatdan o'tgan email manzilingizni kiriting. Hisob hali tasdiqlanmagan bo'lsa, yangi kod yuboramiz.
+msgstr Ro'yxatdan o'tgan email manzilingizni kiriting. Hisob hali tasdiqlanmagan bo'lsa, yangi kod yuboramiz.
+
+msgid Ro'yxatdan o'tish
+msgstr Ro'yxatdan o'tish
+
+msgid Saqlash
+msgstr Saqlash
+
+msgid Savat
+msgstr Savat
+
+msgid Savat — Apple
+msgstr Savat — Apple
+
+msgid Savatga qo'shish
+msgstr Savatga qo'shish
+
+msgid Savatingiz hozircha bo'sh.
+msgstr Savatingiz hozircha bo'sh.
+
+msgid Savatingiz.
+msgstr Savatingiz.
+
+msgid Server muhitiga <code>{{ client_id_env }}</code> va <code>{{ secret_env }}</code> qiymatlarini qo'shing.
+msgstr Server muhitiga <code>{{ client_id_env }}</code> va <code>{{ secret_env }}</code> qiymatlarini qo'shing.
+
+msgid Shaxsiy ma'lumotlar
+msgstr Shaxsiy ma'lumotlar
+
+msgid Smarter everyday essentials.
+msgstr Smarter everyday essentials.
+
+msgid So'ng Django serverini qayta ishga tushirib, yana urinib ko'ring.
+msgstr So'ng Django serverini qayta ishga tushirib, yana urinib ko'ring.
+
+msgid Sozlamalar
+msgstr Sozlamalar
+
+msgid Tanlashda yordam kerakmi?
+msgstr Tanlashda yordam kerakmi?
+
+msgid Tarix
+msgstr Tarix
+
+msgid Tasdiqlangan
+msgstr Tasdiqlangan
+
+msgid Tasdiqlash
+msgstr Tasdiqlash
+
+msgid Tasdiqlash kodi kelmadimi?
+msgstr Tasdiqlash kodi kelmadimi?
+
+msgid Tasdiqlash kodini yuborish
+msgstr Tasdiqlash kodini yuborish
+
+msgid Telegram orqali davom etish
+msgstr Telegram orqali davom etish
+
+msgid Texnologiya va qulaylik
+msgstr Texnologiya va qulaylik
+
+msgid Til
+msgstr Til
+
+msgid Tilni tanlash
+msgstr Tilni tanlash
+
+msgid To'lov demo rejimida simulyatsiya qilinadi. Haqiqiy pul yechilmaydi.
+msgstr To'lov demo rejimida simulyatsiya qilinadi. Haqiqiy pul yechilmaydi.
+
+msgid Toifalarni ko'rib, sizga mosini tanlang.
+msgstr Toifalarni ko'rib, sizga mosini tanlang.
+
+msgid Tozalash
+msgstr Tozalash
+
+msgid Xabarni yopish
+msgstr Xabarni yopish
+
+msgid Xarid qilish
+msgstr Xarid qilish
+
+msgid Xarid qilish bo'limlari
+msgstr Xarid qilish bo'limlari
+
+msgid Xaridlar tarixi
+msgstr Xaridlar tarixi
+
+msgid Xaridlaringiz va saqlangan ma'lumotlaringiz uchun hisobingizga kiring.
+msgstr Xaridlaringiz va saqlangan ma'lumotlaringiz uchun hisobingizga kiring.
+
+msgid Xavfsizlik
+msgstr Xavfsizlik
+
+msgid Xush kelibsiz.
+msgstr Xush kelibsiz.
+
+msgid Yangi avlod texnologiyasi
+msgstr Yangi avlod texnologiyasi
+
+msgid Yangi hisob kerakmi?
+msgstr Yangi hisob kerakmi?
+
+msgid Yangi imkoniyatlarni toping
+msgstr Yangi imkoniyatlarni toping
+
+msgid Yangi kelganlar
+msgstr Yangi kelganlar
+
+msgid Yangi kod yuboramiz.
+msgstr Yangi kod yuboramiz.
+
+msgid Yangi kod yuborish
+msgstr Yangi kod yuborish
+
+msgid Yangi parol yarating.
+msgstr Yangi parol yarating.
+
+msgid Yangi parol — Apple
+msgstr Yangi parol — Apple
+
+msgid Yaxshi tanlov uchun kerakli hammasi.
+msgstr Yaxshi tanlov uchun kerakli hammasi.
+
+msgid Yetkazib berish ma'lumotlari
+msgstr Yetkazib berish ma'lumotlari
+
+msgid Yo'lda
+msgstr Yo'lda
+
+msgid Zayavkalarni tezkor ishlov berish va yetkazib berish orqali qulay xaridni ta'minlaymiz.
+msgstr Zayavkalarni tezkor ishlov berish va yetkazib berish orqali qulay xaridni ta'minlaymiz.
+
+msgid iPhone Pro
+msgstr iPhone Pro
+
+msgid iPhone, Mac, iPad, Watch va AirPods uchun tanlangan, kuchli va minimal dizayndagi mahsulotlar. Mavjud vaqtni tejaydigan, sifatli va qulay yechimlar.
+msgstr iPhone, Mac, iPad, Watch va AirPods uchun tanlangan, kuchli va minimal dizayndagi mahsulotlar. Mavjud vaqtni tejaydigan, sifatli va qulay yechimlar.
+
+msgid mijoz bahosi
+msgstr mijoz bahosi
+
+msgid miqdorini kamaytirish
+msgstr miqdorini kamaytirish
+
+msgid miqdorini oshirish
+msgstr miqdorini oshirish
+
+msgid muvaffaqiyatli buyurtma
+msgstr muvaffaqiyatli buyurtma
+
+msgid orqali kirish
+msgstr orqali kirish
+
+msgid so'm
+msgstr so'm
+
+msgid sozlash kerak
+msgstr sozlash kerak
+
+msgid ta buyurtma
+msgstr ta buyurtma
+
+msgid yetkazib berish
+msgstr yetkazib berish

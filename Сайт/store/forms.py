@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.password_validation import validate_password
+from django.utils.translation import gettext_lazy as _
 
 from .models import Order, Profile, get_profile_for_user
 
@@ -14,7 +15,7 @@ def _format_price(value):
 
 class RegisterForm(UserCreationForm):
     email = forms.EmailField(
-        label="Email manzili",
+        label=_("Email manzili"),
         widget=forms.EmailInput(
             attrs={"class": "auth-input", "autocomplete": "email"}
         ),
@@ -28,23 +29,23 @@ class RegisterForm(UserCreationForm):
                 attrs={"class": "auth-input", "autocomplete": "username"}
             ),
         }
-        labels = {"username": "Foydalanuvchi nomi"}
+        labels = {"username": _("Foydalanuvchi nomi")}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["username"].help_text = (
+        self.fields["username"].help_text = _(
             "150 belgigacha. Harf, raqam va @/./+/-/_ belgilaridan foydalaning."
         )
-        self.fields["password1"].label = "Parol"
-        self.fields["password1"].help_text = (
+        self.fields["password1"].label = _("Parol")
+        self.fields["password1"].help_text = _(
             "Kamida 8 belgi bo‘lsin; shaxsiy ma’lumotlaringizga o‘xshamasin, "
             "keng tarqalgan yoki faqat raqamdan iborat parol bo‘lmasin."
         )
         self.fields["password1"].widget.attrs.update(
             {"class": "auth-input", "autocomplete": "new-password"}
         )
-        self.fields["password2"].label = "Parolni takrorlang"
-        self.fields["password2"].help_text = "Tasdiqlash uchun parolni yana kiriting."
+        self.fields["password2"].label = _("Parolni takrorlang")
+        self.fields["password2"].help_text = _("Tasdiqlash uchun parolni yana kiriting.")
         self.fields["password2"].widget.attrs.update(
             {"class": "auth-input", "autocomplete": "new-password"}
         )
@@ -52,7 +53,7 @@ class RegisterForm(UserCreationForm):
     def clean_email(self):
         email = self.cleaned_data["email"].strip()
         if User.objects.filter(email__iexact=email).exists():
-            raise forms.ValidationError("Bu email manzili allaqachon ro‘yxatdan o‘tgan.")
+            raise forms.ValidationError(_("Bu email manzili allaqachon ro‘yxatdan o‘tgan."))
         return email
 
     def save(self, commit=True):
@@ -67,13 +68,13 @@ class RegisterForm(UserCreationForm):
 
 class LoginForm(AuthenticationForm):
     username = forms.CharField(
-        label="Email yoki foydalanuvchi nomi",
+        label=_("Email yoki foydalanuvchi nomi"),
         widget=forms.TextInput(
             attrs={"class": "auth-input", "autocomplete": "username"}
         ),
     )
     password = forms.CharField(
-        label="Parol",
+        label=_("Parol"),
         strip=False,
         widget=forms.PasswordInput(
             attrs={"class": "auth-input", "autocomplete": "current-password"}
@@ -91,31 +92,31 @@ class LoginForm(AuthenticationForm):
 
 class ProfileAvatarForm(forms.ModelForm):
     first_name = forms.CharField(
-        label="Ism",
+        label=_("Ism"),
         required=False,
         max_length=80,
         widget=forms.TextInput(attrs={"class": "auth-input", "autocomplete": "given-name"}),
     )
     last_name = forms.CharField(
-        label="Familiya",
+        label=_("Familiya"),
         required=False,
         max_length=80,
         widget=forms.TextInput(attrs={"class": "auth-input", "autocomplete": "family-name"}),
     )
     phone = forms.CharField(
-        label="Telefon raqami",
+        label=_("Telefon raqami"),
         required=False,
         max_length=20,
         widget=forms.TextInput(attrs={"class": "auth-input", "autocomplete": "tel", "placeholder": "+998 90 123 45 67"}),
     )
     bio = forms.CharField(
-        label="Bio",
+        label=_("Bio"),
         required=False,
         max_length=500,
         widget=forms.Textarea(attrs={"class": "auth-input", "rows": 4, "placeholder": "O'zingiz haqida qisqa ma'lumot..."}),
     )
     remove_avatar = forms.BooleanField(
-        label="Joriy rasmni o‘chirish",
+        label=_("Joriy rasmni o‘chirish"),
         required=False,
     )
 
@@ -130,7 +131,7 @@ class ProfileAvatarForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["avatar"].label = "Shaxsiy rasm"
+        self.fields["avatar"].label = _("Shaxsiy rasm")
         if self.instance and self.instance.pk:
             self.fields["first_name"].initial = self.instance.first_name
             self.fields["last_name"].initial = self.instance.last_name
@@ -153,38 +154,38 @@ class ProfileAvatarForm(forms.ModelForm):
 
 class CheckoutForm(forms.Form):
     first_name = forms.CharField(
-        label="Ism",
+        label=_("Ism"),
         max_length=80,
         widget=forms.TextInput(attrs={"class": "auth-input", "autocomplete": "given-name"}),
     )
     last_name = forms.CharField(
-        label="Familiya",
+        label=_("Familiya"),
         max_length=80,
         required=False,
         widget=forms.TextInput(attrs={"class": "auth-input", "autocomplete": "family-name"}),
     )
     email = forms.EmailField(
-        label="Email manzili",
+        label=_("Email manzili"),
         widget=forms.EmailInput(attrs={"class": "auth-input", "autocomplete": "email"}),
     )
     phone = forms.CharField(
-        label="Telefon raqami",
+        label=_("Telefon raqami"),
         max_length=20,
         widget=forms.TextInput(attrs={"class": "auth-input", "autocomplete": "tel", "placeholder": "+998 90 123 45 67"}),
     )
     address = forms.CharField(
-        label="Yetkazib berish manzili",
+        label=_("Yetkazib berish manzili"),
         required=False,
         max_length=300,
         widget=forms.Textarea(attrs={"class": "auth-input", "rows": 3, "placeholder": "Shahar, ko'cha, uy raqami"}),
     )
     payment_method = forms.ChoiceField(
-        label="To‘lov usuli",
+        label=_("To‘lov usuli"),
         choices=Order.PAYMENT_CHOICES,
         widget=forms.RadioSelect(attrs={"class": "payment-option-input"}),
     )
     notes = forms.CharField(
-        label="Izoh (ixtiyoriy)",
+        label=_("Izoh (ixtiyoriy)"),
         required=False,
         max_length=500,
         widget=forms.Textarea(attrs={"class": "auth-input", "rows": 2, "placeholder": "Buyurtma haqida qo'shimcha ma'lumot"}),
@@ -193,7 +194,7 @@ class CheckoutForm(forms.Form):
 
 class EmailChangeForm(forms.Form):
     email = forms.EmailField(
-        label="Yangi email manzili",
+        label=_("Yangi email manzili"),
         widget=forms.EmailInput(
             attrs={"class": "auth-input", "autocomplete": "email"}
         ),
@@ -206,15 +207,15 @@ class EmailChangeForm(forms.Form):
     def clean_email(self):
         email = self.cleaned_data["email"].strip()
         if email.casefold() == (self.user.email or "").casefold():
-            raise forms.ValidationError("Bu email manzili hisobingizda allaqachon ishlatilmoqda.")
+            raise forms.ValidationError(_("Bu email manzili hisobingizda allaqachon ishlatilmoqda."))
         if User.objects.filter(email__iexact=email).exclude(pk=self.user.pk).exists():
-            raise forms.ValidationError("Bu email manzili allaqachon ro‘yxatdan o‘tgan.")
+            raise forms.ValidationError(_("Bu email manzili allaqachon ro‘yxatdan o‘tgan."))
         return email
 
 
 class PasswordResetRequestForm(forms.Form):
     email = forms.EmailField(
-        label="Hisobingiz email manzili",
+        label=_("Hisobingiz email manzili"),
         widget=forms.EmailInput(
             attrs={"class": "auth-input", "autocomplete": "email"}
         ),
@@ -223,7 +224,7 @@ class PasswordResetRequestForm(forms.Form):
 
 class VerificationResendForm(forms.Form):
     email = forms.EmailField(
-        label="Ro‘yxatdan o‘tgan email manzili",
+        label=_("Ro‘yxatdan o‘tgan email manzili"),
         widget=forms.EmailInput(
             attrs={"class": "auth-input", "autocomplete": "email"}
         ),
@@ -233,8 +234,8 @@ class VerificationResendForm(forms.Form):
 class PasswordResetCodeForm(forms.Form):
     code = forms.RegexField(
         regex=r"^\d{6}$",
-        label="6 xonali email kodi",
-        error_messages={"invalid": "Kod 6 ta raqamdan iborat bo‘lishi kerak."},
+        label=_("6 xonali email kodi"),
+        error_messages={"invalid": _("Kod 6 ta raqamdan iborat bo‘lishi kerak.")},
         widget=forms.TextInput(
             attrs={
                 "class": "auth-input auth-input-code",
@@ -246,14 +247,14 @@ class PasswordResetCodeForm(forms.Form):
         ),
     )
     new_password1 = forms.CharField(
-        label="Yangi parol",
+        label=_("Yangi parol"),
         strip=False,
         widget=forms.PasswordInput(
             attrs={"class": "auth-input", "autocomplete": "new-password"}
         ),
     )
     new_password2 = forms.CharField(
-        label="Yangi parolni takrorlang",
+        label=_("Yangi parolni takrorlang"),
         strip=False,
         widget=forms.PasswordInput(
             attrs={"class": "auth-input", "autocomplete": "new-password"}
@@ -274,15 +275,15 @@ class PasswordResetCodeForm(forms.Form):
         password1 = cleaned_data.get("new_password1")
         password2 = cleaned_data.get("new_password2")
         if password1 and password2 and password1 != password2:
-            self.add_error("new_password2", "Parollar bir xil emas.")
+            self.add_error("new_password2", _("Parollar bir xil emas."))
         return cleaned_data
 
 
 class VerificationCodeForm(forms.Form):
     code = forms.RegexField(
         regex=r"^\d{6}$",
-        label="6 xonali tasdiqlash kodi",
-        error_messages={"invalid": "Kod 6 ta raqamdan iborat bo‘lishi kerak."},
+        label=_("6 xonali tasdiqlash kodi"),
+        error_messages={"invalid": _("Kod 6 ta raqamdan iborat bo‘lishi kerak.")},
         widget=forms.TextInput(
             attrs={
                 "class": "auth-input auth-input-code",

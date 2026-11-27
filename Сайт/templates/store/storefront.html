@@ -1,92 +1,93 @@
 {% extends 'base.html' %}
-{% block title %}Apple Store — qurilmalarni kashf eting{% endblock %}
+{% load i18n %}
+{% block title %}{% trans 'Apple Store — qurilmalarni kashf eting' %}{% endblock %}
 {% block content %}
 <section class="storefront-intro">
   <div>
-    <p class="eyebrow">APPLE STORE · PREMIUM TEXNOLOGIYA</p>
-    <h1>Smarter everyday essentials.</h1>
+    <p class="eyebrow">{% trans 'APPLE STORE · PREMIUM TEXNOLOGIYA' %}</p>
+    <h1>{% trans 'Smarter everyday essentials.' %}</h1>
   </div>
   <div class="store-help">
     <span class="store-help-icon" aria-hidden="true">?</span>
-    <p>Tanlashda yordam kerakmi?</p>
-    <a href="{% url 'login' %}">Hisobingizga kiring <span aria-hidden="true">→</span></a>
+    <p>{% trans 'Tanlashda yordam kerakmi?' %}</p>
+    <a href="{% url 'login' %}">{% trans 'Hisobingizga kiring' %} <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
-<section class="storefront-hero" aria-label="Brand hero section">
+<section class="storefront-hero" aria-label="{% trans 'Brand hero section' %}">
   <div class="storefront-hero-copy">
-    <p class="eyebrow eyebrow--green">Yangi avlod texnologiyasi</p>
-    <h2>Apple bilan har kunlik ish va dam olish yanada silliq bo‘ladi.</h2>
-    <p class="storefront-hero-text">iPhone, Mac, iPad, Watch va AirPods uchun tanlangan, kuchli va minimal dizayndagi mahsulotlar. Mavjud vaqtni tejaydigan, sifatli va qulay yechimlar.</p>
+    <p class="eyebrow eyebrow--green">{% trans 'Yangi avlod texnologiyasi' %}</p>
+    <h2>{% trans 'Apple bilan har kunlik ish va dam olish yanada silliq bo‘ladi.' %}</h2>
+    <p class="storefront-hero-text">{% trans 'iPhone, Mac, iPad, Watch va AirPods uchun tanlangan, kuchli va minimal dizayndagi mahsulotlar. Mavjud vaqtni tejaydigan, sifatli va qulay yechimlar.' %}</p>
     <div class="storefront-hero-actions">
-      <a class="button button-dark" href="#latest-title">Mahsulotlarni ko‘rish</a>
-      <a class="button button-outline" href="{% url 'login' %}">Hisob yaratish</a>
+      <a class="button button-dark" href="#latest-title">{% trans 'Mahsulotlarni ko‘rish' %}</a>
+      <a class="button button-outline" href="{% url 'login' %}">{% trans 'Hisob yaratish' %}</a>
     </div>
-    <ul class="storefront-metrics" aria-label="Brand metrics">
-      <li><strong>24h</strong><span>yetkazib berish</span></li>
-      <li><strong>4.9/5</strong><span>mijoz bahosi</span></li>
-      <li><strong>1k+</strong><span>muvaffaqiyatli buyurtma</span></li>
+    <ul class="storefront-metrics" aria-label="{% trans 'Brand metrics' %}">
+      <li><strong>24h</strong><span>{% trans 'yetkazib berish' %}</span></li>
+      <li><strong>4.9/5</strong><span>{% trans 'mijoz bahosi' %}</span></li>
+      <li><strong>1k+</strong><span>{% trans 'muvaffaqiyatli buyurtma' %}</span></li>
     </ul>
   </div>
   <div class="storefront-hero-visual" aria-hidden="true">
     <div class="hero-device-card">
-      <span class="device-badge">New</span>
+      <span class="device-badge">{% trans 'New' %}</span>
       <img
         class="hero-real-product-image"
         src="{% if hero_product %}{{ hero_product.image_url }}{% elif products %}{{ products.0.image_url }}{% endif %}"
-        alt="{% if hero_product %}{{ hero_product.name }}{% elif products %}{{ products.0.name }}{% endif %}"
+        alt="{% if hero_product %}{{ hero_product.name }}{% elif products %}{{ products.0.name }}{% else %}{% trans 'iPhone Pro' %}{% endif %}"
       >
       <div class="hero-device-info">
-        <strong>{% if hero_product %}{{ hero_product.name }}{% elif products %}{{ products.0.name }}{% else %}iPhone Pro{% endif %}</strong>
-        <span>{% if hero_product %}{{ hero_product.tagline }}{% elif products %}{{ products.0.tagline }}{% else %}ProMotion • A18 • Titanium{% endif %}</span>
+        <strong>{% if hero_product %}{{ hero_product.name }}{% elif products %}{{ products.0.name }}{% else %}{% trans 'iPhone Pro' %}{% endif %}</strong>
+        <span>{% if hero_product %}{{ hero_product.tagline }}{% elif products %}{{ products.0.tagline }}{% else %}{% trans 'ProMotion • A18 • Titanium' %}{% endif %}</span>
       </div>
     </div>
   </div>
 </section>
 
-<nav class="store-categories" aria-label="Mahsulot toifalari">
-  <a class="store-category-link {% if not selected_category %}is-selected{% endif %}" href="{% url 'home' %}">Hammasi</a>
+<nav class="store-categories" aria-label="{% trans 'Mahsulot toifalari' %}">
+  <a class="store-category-link {% if not selected_category %}is-selected{% endif %}" href="{% url 'home' %}">{% trans 'Hammasi' %}</a>
   {% for category in categories %}
     <a class="store-category-link {% if category.slug == selected_category %}is-selected{% endif %}" href="{% url 'home' %}?category={{ category.slug }}">{{ category.name }}</a>
   {% endfor %}
 </nav>
 
-<section class="store-brand-grid" aria-label="Apple Store advantages">
+<section class="store-brand-grid" aria-label="{% trans 'Apple Store advantages' %}">
   <article>
     <span>01</span>
-    <h3>Texnologiya va qulaylik</h3>
-    <p>Har bir mahsulot ishlash, qulaylik va estetikani bir joyga birlashtiradi.</p>
+    <h3>{% trans 'Texnologiya va qulaylik' %}</h3>
+    <p>{% trans 'Har bir mahsulot ishlash, qulaylik va estetikani bir joyga birlashtiradi.' %}</p>
   </article>
   <article>
     <span>02</span>
-    <h3>Fast delivery</h3>
-    <p>Zayavkalarni tezkor ishlov berish va yetkazib berish orqali qulay xaridni ta’minlaymiz.</p>
+    <h3>{% trans 'Fast delivery' %}</h3>
+    <p>{% trans 'Zayavkalarni tezkor ishlov berish va yetkazib berish orqali qulay xaridni ta’minlaymiz.' %}</p>
   </article>
   <article>
     <span>03</span>
-    <h3>Premium xayriya</h3>
-    <p>Mahsulotlarni expertlar tavsiyasi bilan tanlash, topish va xarid qilish osonroq.</p>
+    <h3>{% trans 'Premium xayriya' %}</h3>
+    <p>{% trans 'Mahsulotlarni expertlar tavsiyasi bilan tanlash, topish va xarid qilish osonroq.' %}</p>
   </article>
 </section>
 
 <section class="store-latest" aria-labelledby="latest-title">
   <div class="store-section-heading">
     <div>
-      <p class="eyebrow">Yangi kelganlar</p>
-      <h2 id="latest-title">Kashf qilishga arziydi.</h2>
+      <p class="eyebrow">{% trans 'Yangi kelganlar' %}</p>
+      <h2 id="latest-title">{% trans 'Kashf qilishga arziydi.' %}</h2>
     </div>
     <form class="store-search" method="get" action="{% url 'home' %}">
       {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
-      <label class="sr-only" for="store-search-input">Mahsulot qidirish</label>
-      <input id="store-search-input" type="search" name="q" value="{{ search_query }}" placeholder="Mahsulot qidirish">
-      <button type="submit" aria-label="Qidirish">⌕</button>
+      <label class="sr-only" for="store-search-input">{% trans 'Mahsulot qidirish' %}</label>
+      <input id="store-search-input" type="search" name="q" value="{{ search_query }}" placeholder="{% trans 'Mahsulot qidirish' %}">
+      <button type="submit" aria-label="{% trans 'Qidirish' %}">⌕</button>
     </form>
   </div>
   {% if products %}
     <div class="store-product-rail">
       {% for product in products %}
         <article class="store-product-card">
-          <a class="store-product-photo" href="{% url 'product_detail' product.slug %}" aria-label="{{ product.name }} tafsilotlari">
+          <a class="store-product-photo" href="{% url 'product_detail' product.slug %}" aria-label="{% blocktrans with name=product.name %}{{ name }} tafsilotlari{% endblocktrans %}">
             {% if product.badge %}<span class="store-product-badge">{{ product.badge }}</span>{% endif %}
             <img src="{{ product.image_url }}" alt="{{ product.name }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
           </a>
@@ -95,36 +96,36 @@
             <h3><a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a></h3>
             <span>{{ product.tagline }}</span>
             <div class="store-product-bottom">
-              <strong>{{ product.price_display }} so‘m</strong>
-              <a class="store-product-arrow" href="{% url 'product_detail' product.slug %}" aria-label="{{ product.name }}ni ko‘rish">→</a>
+              <strong>{{ product.price_display }} {% trans 'so‘m' %}</strong>
+              <a class="store-product-arrow" href="{% url 'product_detail' product.slug %}" aria-label="{% blocktrans with name=product.name %}{{ name }}ni ko‘rish{% endblocktrans %}">→</a>
             </div>
           </div>
         </article>
       {% endfor %}
     </div>
   {% else %}
-    <div class="catalog-empty"><h2>Mahsulot topilmadi</h2><p>Boshqa nom yoki toifani qidirib ko‘ring.</p><a class="button button-dark" href="{% url 'home' %}">Katalogni ko‘rish</a></div>
+    <div class="catalog-empty"><h2>{% trans 'Mahsulot topilmadi' %}</h2><p>{% trans 'Boshqa nom yoki toifani qidirib ko‘ring.' %}</p><a class="button button-dark" href="{% url 'home' %}">{% trans 'Katalogni ko‘rish' %}</a></div>
   {% endif %}
 </section>
 
 {% if hero_product %}
 <section class="store-spotlight">
   <div class="store-spotlight-copy">
-    <p class="eyebrow">Apple Store tanlovi</p>
+    <p class="eyebrow">{% trans 'Apple Store tanlovi' %}</p>
     <h2>{{ hero_product.name }}</h2>
     <p>{{ hero_product.tagline }}</p>
-    <a class="button button-light" href="{% url 'product_detail' hero_product.slug %}">Batafsil ko‘rish <span aria-hidden="true">→</span></a>
+    <a class="button button-light" href="{% url 'product_detail' hero_product.slug %}">{% trans 'Batafsil ko‘rish' %} <span aria-hidden="true">→</span></a>
   </div>
-  <img src="{{ hero_product.image_url }}" alt="{{ hero_product.name }} mahsuloti" loading="lazy">
+  <img src="{{ hero_product.image_url }}" alt="{% blocktrans with name=hero_product.name %}{{ name }} mahsuloti{% endblocktrans %}" loading="lazy">
 </section>
 {% endif %}
 
-<section class="store-assist" aria-label="Xarid qilish bo‘limlari">
-  <h2>Yaxshi tanlov uchun kerakli hammasi.</h2>
+<section class="store-assist" aria-label="{% trans 'Xarid qilish bo‘limlari' %}">
+  <h2>{% trans 'Yaxshi tanlov uchun kerakli hammasi.' %}</h2>
   <div class="store-assist-grid">
-    <a href="{% url 'home' %}?category=iphone"><span aria-hidden="true">01</span><strong>Qurilmalarni solishtiring</strong><small>Toifalarni ko‘rib, sizga mosini tanlang.</small></a>
-    <a href="{% url 'home' %}?q=Apple"><span aria-hidden="true">02</span><strong>Yangi imkoniyatlarni toping</strong><small>Katalogdan mahsulot nomi bo‘yicha qidiring.</small></a>
-    <a href="{% url 'login' %}"><span aria-hidden="true">03</span><strong>Hisobingizni boshqaring</strong><small>Kiring yoki yangi hisob yarating.</small></a>
+    <a href="{% url 'home' %}?category=iphone"><span aria-hidden="true">01</span><strong>{% trans 'Qurilmalarni solishtiring' %}</strong><small>{% trans 'Toifalarni ko‘rib, sizga mosini tanlang.' %}</small></a>
+    <a href="{% url 'home' %}?q=Apple"><span aria-hidden="true">02</span><strong>{% trans 'Yangi imkoniyatlarni toping' %}</strong><small>{% trans 'Katalogdan mahsulot nomi bo‘yicha qidiring.' %}</small></a>
+    <a href="{% url 'login' %}"><span aria-hidden="true">03</span><strong>{% trans 'Hisobingizni boshqaring' %}</strong><small>{% trans 'Kiring yoki yangi hisob yarating.' %}</small></a>
   </div>
 </section>
 {% endblock %}

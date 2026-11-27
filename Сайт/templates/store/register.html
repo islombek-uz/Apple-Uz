@@ -1,12 +1,13 @@
 {% extends 'base.html' %}
-{% block title %}Hisob yaratish — Apple{% endblock %}
+{% load i18n %}
+{% block title %}{% trans 'Hisob yaratish — Apple' %}{% endblock %}
 {% block content %}
 <section class="account-section">
-  <a class="back-link" href="{% url 'home' %}">← Apple Store</a>
+  <a class="back-link" href="{% url 'home' %}">← {% trans 'Apple Store' %}</a>
   <div class="auth-panel">
-    <p class="eyebrow">Apple hisobi</p>
-    <h1 class="auth-title">Bir qadam qoldi.</h1>
-    <p class="auth-intro">Hisob yarating. Email manzilingizga tasdiqlash kodi yuboramiz.</p>
+    <p class="eyebrow">{% trans 'Apple hisobi' %}</p>
+    <h1 class="auth-title">{% trans 'Bir qadam qoldi.' %}</h1>
+    <p class="auth-intro">{% trans 'Hisob yarating. Email manzilingizga tasdiqlash kodi yuboramiz.' %}</p>
     <form class="auth-form" method="post" novalidate>
       {% csrf_token %}
       {% if form.non_field_errors %}<div class="auth-errors">{{ form.non_field_errors }}</div>{% endif %}
@@ -18,10 +19,10 @@
         {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
       </div>
       {% endfor %}
-      <button class="button button-dark auth-submit" type="submit">Hisob yaratish <span aria-hidden="true">→</span></button>
+      <button class="button button-dark auth-submit" type="submit">{% trans 'Hisob yaratish' %} <span aria-hidden="true">→</span></button>
     </form>
     {% include 'store/_social_login.html' %}
-    <p class="auth-switch">Hisobingiz bormi? <a href="{% url 'login' %}">Kirish</a></p>
+    <p class="auth-switch">{% trans 'Hisobingiz bormi?' %} <a href="{% url 'login' %}">{% trans 'Kirish' %}</a></p>
   </div>
 </section>
 {% endblock %}

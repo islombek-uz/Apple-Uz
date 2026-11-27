@@ -1,0 +1,513 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Apple Store 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 05:00+00\n"
+"PO-Revision-Date: 2026-11-25 05:00+00\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"\n"
+
+msgid APPLE STORE · PREMIUM TEXNOLOGIYA
+msgstr APPLE STORE · PREMIUM TECHNOLOGY
+
+msgid Apple Store
+msgstr Apple Store
+
+msgid Apple Store advantages
+msgstr Apple Store advantages
+
+msgid Apple Store tanlovi
+msgstr Apple Store's pick
+
+msgid Apple Store · Buyurtma
+msgstr Apple Store · Order
+
+msgid Apple Store · Kolleksiya
+msgstr Apple Store · Collection
+
+msgid Apple Store — qurilmalarni kashf eting
+msgstr Apple Store — discover devices
+
+msgid Apple bosh sahifa
+msgstr Apple home page
+
+msgid Apple hisobi
+msgstr Apple account
+
+msgid Apple mahsulotlari. Katta g’oyalar uchun.
+msgstr Apple products. For big ideas.
+
+msgid Apple — o'zingizga mosini toping
+msgstr Apple — find your match
+
+msgid Asosiy ma'lumotlar
+msgstr Basic information
+
+msgid Asosiy navigatsiya
+msgstr Main navigation
+
+msgid Barcha huquqlar himoyalangan.
+msgstr All rights reserved.
+
+msgid Barcha kategoriyalar
+msgstr All categories
+
+msgid Barcha mahsulotlar
+msgstr All products
+
+msgid Batafsil
+msgstr Details
+
+msgid Batafsil ko'rish
+msgstr View details
+
+msgid Bekor qilindi
+msgstr Cancelled
+
+msgid Bepul yetkazib berish · Qulay to'lov
+msgstr Free delivery · Easy payment
+
+msgid Bir qadam qoldi.
+msgstr One step left.
+
+msgid Bir sozlama qoldi.
+msgstr One setting left.
+
+msgid Biror mahsulot tanlang — buyurtmalaringiz shu yerda sana va holati bilan ko'rinadi.
+msgstr Choose a product — your orders will appear here with date and status.
+
+msgid Boshqa manzil kiriting
+msgstr Enter another address
+
+msgid Boshqa nom yoki toifani qidirib ko'ring.
+msgstr Try searching another name or category.
+
+msgid BotFather'dan olingan bot ID/tokenni kiriting va BotFather'da domenni ro'yxatdan o'tkazing.
+msgstr Enter bot ID/token from BotFather and register the domain in BotFather.
+
+msgid Brand hero section
+msgstr Brand hero section
+
+msgid Brand metrics
+msgstr Brand metrics
+
+msgid Buyurtma
+msgstr Order
+
+msgid Buyurtmani tasdiqlash
+msgstr Confirm order
+
+msgid Chiqish
+msgstr Sign out
+
+msgid Client secret'ni chatga yoki frontend kodiga joylamang. `.env` Git'ga qo'shilmaydi.
+msgstr Do not share Client secret in chat or frontend code. Do not commit `.env` to Git.
+
+msgid Do'kon
+msgstr Shop
+
+msgid Do'konga qaytish
+msgstr Return to shop
+
+msgid Email ko'rsatilmagan
+msgstr Email not shown
+
+msgid Email manzili
+msgstr Email address
+
+msgid Email noto'g'ri?
+msgstr Wrong email?
+
+msgid Email yuborish sozlanmagan: sinov kodi server terminalida ko'rinadi, inboxga yuborilmaydi.
+msgstr Email sending not configured: verification code appears in server terminal, not sent to inbox.
+
+msgid Emailingizni tasdiqlang.
+msgstr Confirm your email.
+
+msgid Emailni o'zgartirish
+msgstr Change email
+
+msgid Emailni qayta kiritish
+msgstr Re-enter email
+
+msgid Emailni tasdiqlash — Apple
+msgstr Confirm email — Apple
+
+msgid Fast delivery
+msgstr Fast delivery
+
+msgid Filtrlash
+msgstr Filter
+
+msgid Foydalanuvchi rasmi
+msgstr User photo
+
+msgid Google orqali davom etish
+msgstr Continue with Google
+
+msgid Hammasi
+msgstr All
+
+msgid Har bir mahsulot ishlash, qulaylik va estetikani bir joyga birlashtiradi.
+msgstr Every product combines functionality, convenience and aesthetics.
+
+msgid Hisob yaratish
+msgstr Create account
+
+msgid Hisob yaratish — Apple
+msgstr Create account — Apple
+
+msgid Hisob yaratish. Email manzilingizga tasdiqlash kodi yuboramiz.
+msgstr Create an account. We will send a confirmation code to your email.
+
+msgid Hisobga kirish
+msgstr Sign in to account
+
+msgid Hisobga kirish — Apple
+msgstr Sign in to account — Apple
+
+msgid Hisobim
+msgstr My account
+
+msgid Hisobim — Apple
+msgstr My account — Apple
+
+msgid Hisobimga o'tish
+msgstr Go to my account
+
+msgid Hisobingiz bormi?
+msgstr Already have an account?
+
+msgid Hisobingiz emailini kiriting. Agar manzil hisobga bog'langan bo'lsa, unga tasdiqlash kodi yuboramiz.
+msgstr Enter your account email. If the address is linked, we will send a confirmation code.
+
+msgid Hisobingizga kiring
+msgstr Sign in to your account
+
+msgid Hisobingizni boshqaring
+msgstr Manage your account
+
+msgid Hozircha xaridlar yo'q
+msgstr No purchases yet
+
+msgid Jami
+msgstr Total
+
+msgid Jami xarid
+msgstr Total spent
+
+msgid Jami:
+msgstr Total:
+
+msgid Joriy rasmini o'chirish
+msgstr Delete current photo
+
+msgid Kashf qilishga arziydi.
+msgstr Ready to discover.
+
+msgid Katalogdan mahsulot nomi bo'yicha qidiring.
+msgstr Search for product by name in the catalog.
+
+msgid Katalogni ko'rish
+msgstr View catalog
+
+msgid Kategoriya
+msgstr Category
+
+msgid Keldi
+msgstr Delivered
+
+msgid Kiring yoki yangi hisob yarating.
+msgstr Sign in or create a new account.
+
+msgid Kirish
+msgstr Sign in
+
+msgid Kirish sahifasiga qaytish
+msgstr Return to sign-in page
+
+msgid Kirishga qaytish
+msgstr Return to sign in
+
+msgid Ko'rsatilmagan
+msgstr Not shown
+
+msgid Kutilmoqda
+msgstr Pending
+
+msgid Mahsulot haqida
+msgstr About product
+
+msgid Mahsulot qidirish
+msgstr Search products
+
+msgid Mahsulot toifalari
+msgstr Product categories
+
+msgid Mahsulot topilmadi
+msgstr Product not found
+
+msgid Mahsulotlar
+msgstr Products
+
+msgid Mahsulotlar — Apple Store
+msgstr Products — Apple Store
+
+msgid Mahsulotlarni expertlar tavsiyasi bilan tanlash, topish va xarid qilish osonroq.
+msgstr Choose, find and buy products by expert recommendation much easier.
+
+msgid Mahsulotlarni ko'rish
+msgstr View products
+
+msgid Mahsulotni qayta savatga qo'shing.
+msgstr Add the product to the cart again.
+
+msgid Mavjud bo'lmagan mahsulot
+msgstr Product unavailable
+
+msgid Menyuni ochish
+msgstr Open menu
+
+msgid Miqdor 1 dan 99 gacha bo'lishi kerak.
+msgstr Quantity must be from 1 to 99.
+
+msgid Model
+msgstr Model
+
+msgid Muhim jihatlari
+msgstr Key points
+
+msgid Narx
+msgstr Price
+
+msgid New
+msgstr New
+
+msgid O'chirish
+msgstr Delete
+
+msgid O'zingizga mosini toping.
+msgstr Find your match.
+
+msgid Oxirgi xarid
+msgstr Last purchase
+
+msgid Parolni esladingizmi?
+msgstr Forgot password?
+
+msgid Parolni tiklash — Apple
+msgstr Password reset — Apple
+
+msgid Parolni tiklash.
+msgstr Reset password.
+
+msgid Parolni unutdingizmi?
+msgstr Forgot password?
+
+msgid Parolni yangilash
+msgstr Update password
+
+msgid Premium xayriya
+msgstr Premium care
+
+msgid ProMotion • A18 • Titanium
+msgstr ProMotion • A18 • Titanium
+
+msgid Qayta ro'yxatdan o'ting
+msgstr Register again
+
+msgid Qidirish
+msgstr Search
+
+msgid Qidiruv yoki kategoriya filtrini o'zgartirib ko'ring.
+msgstr Change the search or category filter.
+
+msgid Qisqa tavsif
+msgstr Short description
+
+msgid Qurilmalarni solishtiring
+msgstr Compare devices
+
+msgid Rang
+msgstr Color
+
+msgid Ro'yxatdan o'tgan email manzilingizni kiriting. Hisob hali tasdiqlanmagan bo'lsa, yangi kod yuboramiz.
+msgstr Enter your registered email. If account not confirmed, we will send a new code.
+
+msgid Ro'yxatdan o'tish
+msgstr Registration
+
+msgid Saqlash
+msgstr Save
+
+msgid Savat
+msgstr Cart
+
+msgid Savat — Apple
+msgstr Cart — Apple
+
+msgid Savatga qo'shish
+msgstr Add to cart
+
+msgid Savatingiz hozircha bo'sh.
+msgstr Your cart is empty for now.
+
+msgid Savatingiz.
+msgstr Your cart.
+
+msgid Server muhitiga <code>{{ client_id_env }}</code> va <code>{{ secret_env }}</code> qiymatlarini qo'shing.
+msgstr Add values <code>{{ client_id_env }}</code> and <code>{{ secret_env }}</code> to the server environment.
+
+msgid Shaxsiy ma'lumotlar
+msgstr Personal data
+
+msgid Smarter everyday essentials.
+msgstr Smarter everyday essentials.
+
+msgid So'ng Django serverini qayta ishga tushirib, yana urinib ko'ring.
+msgstr Then restart the Django server and try again.
+
+msgid Sozlamalar
+msgstr Settings
+
+msgid Tanlashda yordam kerakmi?
+msgstr Need help choosing?
+
+msgid Tarix
+msgstr History
+
+msgid Tasdiqlangan
+msgstr Confirmed
+
+msgid Tasdiqlash
+msgstr Confirm
+
+msgid Tasdiqlash kodi kelmadimi?
+msgstr Code not received?
+
+msgid Tasdiqlash kodini yuborish
+msgstr Send confirmation code
+
+msgid Telegram orqali davom etish
+msgstr Continue with Telegram
+
+msgid Texnologiya va qulaylik
+msgstr Technology and convenience
+
+msgid Til
+msgstr Language
+
+msgid Tilni tanlash
+msgstr Choose language
+
+msgid To'lov demo rejimida simulyatsiya qilinadi. Haqiqiy pul yechilmaydi.
+msgstr Payment is simulated in demo mode. Real money is not charged.
+
+msgid Toifalarni ko'rib, sizga mosini tanlang.
+msgstr Browse categories and choose your match.
+
+msgid Tozalash
+msgstr Reset
+
+msgid Xabarni yopish
+msgstr Dismiss message
+
+msgid Xarid qilish
+msgstr Make a purchase
+
+msgid Xarid qilish bo'limlari
+msgstr Purchase sections
+
+msgid Xaridlar tarixi
+msgstr Purchase history
+
+msgid Xaridlaringiz va saqlangan ma'lumotlaringiz uchun hisobingizga kiring.
+msgstr Sign in to your account to access your purchases and saved data.
+
+msgid Xavfsizlik
+msgstr Security
+
+msgid Xush kelibsiz.
+msgstr Welcome.
+
+msgid Yangi avlod texnologiyasi
+msgstr Next-generation technology
+
+msgid Yangi hisob kerakmi?
+msgstr Need a new account?
+
+msgid Yangi imkoniyatlarni toping
+msgstr Find new opportunities
+
+msgid Yangi kelganlar
+msgstr New arrivals
+
+msgid Yangi kod yuboramiz.
+msgstr We will send a new code.
+
+msgid Yangi kod yuborish
+msgstr Send a new code
+
+msgid Yangi parol yarating.
+msgstr Create a new password.
+
+msgid Yangi parol — Apple
+msgstr New password — Apple
+
+msgid Yaxshi tanlov uchun kerakli hammasi.
+msgstr Everything needed for a good choice.
+
+msgid Yetkazib berish ma'lumotlari
+msgstr Delivery details
+
+msgid Yo'lda
+msgstr On the way
+
+msgid Zayavkalarni tezkor ishlov berish va yetkazib berish orqali qulay xaridni ta'minlaymiz.
+msgstr We process applications quickly and deliver to make purchasing convenient.
+
+msgid iPhone Pro
+msgstr iPhone Pro
+
+msgid iPhone, Mac, iPad, Watch va AirPods uchun tanlangan, kuchli va minimal dizayndagi mahsulotlar. Mavjud vaqtni tejaydigan, sifatli va qulay yechimlar.
+msgstr Selected powerful and minimal products for iPhone, Mac, iPad, Watch and AirPods. Time-saving, quality and convenient solutions.
+
+msgid mijoz bahosi
+msgstr customer rating
+
+msgid miqdorini kamaytirish
+msgstr decrease quantity
+
+msgid miqdorini oshirish
+msgstr increase quantity
+
+msgid muvaffaqiyatli buyurtma
+msgstr successful order
+
+msgid orqali kirish
+msgstr sign in via
+
+msgid so'm
+msgstr som
+
+msgid sozlash kerak
+msgstr setup required
+
+msgid ta buyurtma
+msgstr order
+
+msgid yetkazib berish
+msgstr delivery
+
+msgid Apple bilan har kunlik ish va dam olish yanada silliq bo‘ldi.
+msgstr Apple makes work and relaxation smoother every day.
+
+msgid Mahsulotlarni ko‘rish
+msgstr View products
+
+msgid muvaffaqiyatli buyurtma
+msgstr successful order

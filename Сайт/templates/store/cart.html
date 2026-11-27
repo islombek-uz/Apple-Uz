@@ -1,23 +1,24 @@
 {% extends "base.html" %}
-{% block title %}Savat — Apple{% endblock %}
+{% load i18n %}
+{% block title %}{% trans 'Savat — Apple' %}{% endblock %}
 {% block content %}
 <section class="cart-page" id="cart-page" data-clear-cart="{{ clear_cart|yesno:'true,false' }}">
-  <a class="back-link" href="{% url 'home' %}">← Do‘konga qaytish</a>
+  <a class="back-link" href="{% url 'home' %}">← {% trans 'Do‘konga qaytish' %}</a>
   <div class="cart-heading">
-    <p class="eyebrow">Apple Store · Buyurtma</p>
-    <h1>Savatingiz.</h1>
+    <p class="eyebrow">{% trans 'Apple Store · Buyurtma' %}</p>
+    <h1>{% trans 'Savatingiz.' %}</h1>
   </div>
   <div class="cart-layout">
     <section class="cart-summary" aria-labelledby="cart-items-heading">
-      <h2 id="cart-items-heading">Mahsulotlar</h2>
+      <h2 id="cart-items-heading">{% trans 'Mahsulotlar' %}</h2>
       <div id="cart-items" aria-live="polite"></div>
       <p class="cart-total" id="cart-total"></p>
-      <p class="cart-note">To‘lov demo rejimida simulyatsiya qilinadi. Haqiqiy pul yechilmaydi.</p>
+      <p class="cart-note">{% trans 'To‘lov demo rejimida simulyatsiya qilinadi. Haqiqiy pul yechilmaydi.' %}</p>
     </section>
     <form class="cart-checkout auth-form" method="post" action="{% url 'checkout' %}" id="checkout-form">
       {% csrf_token %}
       <input type="hidden" name="cart_items" id="cart-items-input">
-      <h2>Yetkazib berish ma’lumotlari</h2>
+      <h2>{% trans 'Yetkazib berish ma’lumotlari' %}</h2>
       {% if form.non_field_errors %}<div class="auth-errors">{{ form.non_field_errors }}</div>{% endif %}
       {% for field in form %}
       <div class="auth-field">
@@ -26,7 +27,7 @@
         {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
       </div>
       {% endfor %}
-      <button id="checkout-btn" class="button button-dark auth-submit" type="submit">Buyurtmani tasdiqlash <span aria-hidden="true">→</span></button>
+      <button id="checkout-btn" class="button button-dark auth-submit" type="submit">{% trans 'Buyurtmani tasdiqlash' %} <span aria-hidden="true">→</span></button>
     </form>
   </div>
 </section>
@@ -41,6 +42,17 @@
   const checkoutButton = document.getElementById('checkout-btn');
   const bagCount = document.querySelector('.bag-count');
   const catalog = new Map(JSON.parse(document.getElementById('cart-catalog').textContent).map((product) => [product.id, product]));
+
+  const t = {
+    notFound: '{% trans "Mavjud bo‘lmagan mahsulot" %}',
+    invalidQty: '{% trans "Miqdor 1 dan 99 gacha bo‘lishi kerak." %}',
+    notInCatalog: '{% trans "Mahsulotni qayta savatga qo‘shing." %}',
+    emptyBag: '{% trans "Savatingiz hozircha bo‘sh." %}',
+    totalPrefix: '{% trans "Jami" %}',
+    decrAria: '{% trans "miqdorini kamaytirish" %}',
+    incrAria: '{% trans "miqdorini oshirish" %}',
+    remove: '{% trans "O‘chirish" %}',
+  };
 
   function readBag() {
     try {
@@ -70,13 +82,13 @@
       const name = document.createElement('h3');
       const product = catalog.get(Number(item.id));
       const hasProduct = Boolean(product);
-      name.textContent = hasProduct ? product.name : 'Mavjud bo‘lmagan mahsulot';
+      name.textContent = hasProduct ? product.name : t.notFound;
       details.append(name);
       const quantityIsValid = Number.isSafeInteger(Number(item.quantity)) && Number(item.quantity) >= 1 && Number(item.quantity) <= 99;
       if (!hasProduct || !quantityIsValid) {
         valid = false;
         const warning = document.createElement('p');
-        warning.textContent = hasProduct ? 'Miqdor 1 dan 99 gacha bo‘lishi kerak.' : 'Mahsulotni qayta savatga qo‘shing.';
+        warning.textContent = hasProduct ? t.invalidQty : t.notInCatalog;
         details.append(warning);
       }
 
@@ -86,7 +98,7 @@
       const decrement = document.createElement('button');
       decrement.type = 'button';
       decrement.className = 'cart-quantity-button';
-      decrement.setAttribute('aria-label', `${name.textContent} miqdorini kamaytirish`);
+      decrement.setAttribute('aria-label', name.textContent + ' ' + t.decrAria);
       decrement.textContent = '−';
       decrement.addEventListener('click', () => {
         const updated = readBag();
@@ -99,7 +111,7 @@
       const increment = document.createElement('button');
       increment.type = 'button';
       increment.className = 'cart-quantity-button';
-      increment.setAttribute('aria-label', `${name.textContent} miqdorini oshirish`);
+      increment.setAttribute('aria-label', name.textContent + ' ' + t.incrAria);
       increment.textContent = '+';
       increment.addEventListener('click', () => {
         const updated = readBag();
@@ -109,7 +121,7 @@
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'cart-remove-button';
-      remove.textContent = 'O‘chirish';
+      remove.textContent = t.remove;
       remove.addEventListener('click', () => {
         const updated = readBag();
         updated.splice(index, 1);
@@ -124,10 +136,10 @@
     if (!items.length) {
       const empty = document.createElement('p');
       empty.className = 'cart-empty';
-      empty.textContent = 'Savatingiz hozircha bo‘sh.';
+      empty.textContent = t.emptyBag;
       list.append(empty);
     }
-    total.textContent = amount ? `Jami: ${amount.toLocaleString('uz-UZ')} so‘m` : '';
+    total.textContent = amount ? t.totalPrefix + ': ' + amount.toLocaleString('uz-UZ') + ' {% trans "so‘m" %}' : '';
     input.value = JSON.stringify(items.map((item) => ({ id: Number(item.id), quantity: Number(item.quantity) })));
     checkoutButton.disabled = !valid;
     if (bagCount) bagCount.textContent = String(items.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0));

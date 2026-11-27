@@ -1,35 +1,35 @@
 {% extends 'base.html' %}
-{% load static %}
-{% block title %}Hisobim — Apple{% endblock %}
+{% load i18n static %}
+{% block title %}{% trans 'Hisobim — Apple' %}{% endblock %}
 {% block content %}
 <section class="account-page">
-  <a class="back-link" href="{% url 'home' %}">← Apple Store</a>
+  <a class="back-link" href="{% url 'home' %}">← {% trans 'Apple Store' %}</a>
 
   <header class="account-hero">
     <div class="account-hero-main">
       {% if profile.avatar %}
-        <img class="account-avatar" src="{{ profile.avatar.url }}" alt="Foydalanuvchi rasmi">
+        <img class="account-avatar" src="{{ profile.avatar.url }}" alt="{% trans 'Foydalanuvchi rasmi' %}">
       {% else %}
-        <img class="account-avatar" src="{% static 'store/avatar-default.svg' %}" alt="Foydalanuvchi rasmi">
+        <img class="account-avatar" src="{% static 'store/avatar-default.svg' %}" alt="{% trans 'Foydalanuvchi rasmi' %}">
       {% endif %}
       <div class="account-identity">
-        <p class="eyebrow">Apple hisobi</p>
+        <p class="eyebrow">{% trans 'Apple hisobi' %}</p>
         <h1 class="account-title">{{ request.user.username }}</h1>
-        <p class="account-email">{{ request.user.email|default:'Email ko‘rsatilmagan' }}</p>
-        <p class="account-meta"><span class="account-meta-dot" aria-hidden="true"></span>A’zo bo‘lgan: {{ request.user.date_joined|date:"j E Y" }}</p>
+        <p class="account-email">{{ request.user.email|default:"{% trans 'Email ko‘rsatilmagan' %}" }}</p>
+        <p class="account-meta"><span class="account-meta-dot" aria-hidden="true"></span>{% trans 'A’zo bo‘lgan:' %} {{ request.user.date_joined|date:"j E Y" }}</p>
       </div>
     </div>
     <dl class="account-stats">
       <div class="account-stat">
-        <dt>Buyurtmalar</dt>
+        <dt>{% trans 'Buyurtmalar' %}</dt>
         <dd>{{ orders_count }}</dd>
       </div>
       <div class="account-stat">
-        <dt>Jami xarid</dt>
-        <dd>{{ total_spent_display }} <span>so‘m</span></dd>
+        <dt>{% trans 'Jami xarid' %}</dt>
+        <dd>{{ total_spent_display }} <span>{% trans 'so‘m' %}</span></dd>
       </div>
       <div class="account-stat">
-        <dt>Oxirgi xarid</dt>
+        <dt>{% trans 'Oxirgi xarid' %}</dt>
         <dd class="account-stat-date">{% if last_order_date %}{{ last_order_date|date:"j E Y" }}{% else %}—{% endif %}</dd>
       </div>
     </dl>
@@ -38,16 +38,16 @@
   <div class="account-columns">
     <section class="account-card" aria-labelledby="account-settings-heading">
       <div class="account-card-head">
-        <p class="eyebrow">Sozlamalar</p>
-        <h2 id="account-settings-heading">Shaxsiy ma’lumotlar</h2>
+        <p class="eyebrow">{% trans 'Sozlamalar' %}</p>
+        <h2 id="account-settings-heading">{% trans 'Shaxsiy ma’lumotlar' %}</h2>
       </div>
 
       <div class="account-email-row">
         <div>
-          <span class="account-row-label">Email manzili</span>
-          <strong>{{ request.user.email|default:'Ko‘rsatilmagan' }}</strong>
+          <span class="account-row-label">{% trans 'Email manzili' %}</span>
+          <strong>{{ request.user.email|default:"{% trans 'Ko‘rsatilmagan' %}" }}</strong>
         </div>
-        <a class="text-button" href="{% url 'change_email' %}">Emailni o‘zgartirish</a>
+        <a class="text-button" href="{% url 'change_email' %}">{% trans 'Emailni o‘zgartirish' %}</a>
       </div>
 
       <form class="auth-form account-form" method="post" enctype="multipart/form-data" novalidate>
@@ -59,7 +59,7 @@
             <div class="account-avatar-controls">
               {{ form.avatar }}
               {% if profile.avatar %}
-              <label class="account-checkbox">{{ form.remove_avatar }} Joriy rasmni o‘chirish</label>
+              <label class="account-checkbox">{{ form.remove_avatar }} {% trans 'Joriy rasmni o‘chirish' %}</label>
               {% endif %}
             </div>
           </div>
@@ -74,17 +74,17 @@
         </div>
         {% endif %}{% endfor %}
         {% for error in form.non_field_errors %}<p class="field-error">{{ error }}</p>{% endfor %}
-        <button class="button button-dark auth-submit" type="submit">Saqlash <span aria-hidden="true">→</span></button>
+        <button class="button button-dark auth-submit" type="submit">{% trans 'Saqlash' %} <span aria-hidden="true">→</span></button>
       </form>
     </section>
 
     <section class="account-history" aria-labelledby="account-history-heading">
       <div class="account-history-head">
         <div>
-          <p class="eyebrow">Tarix</p>
-          <h2 id="account-history-heading">Xaridlar tarixi</h2>
+          <p class="eyebrow">{% trans 'Tarix' %}</p>
+          <h2 id="account-history-heading">{% trans 'Xaridlar tarixi' %}</h2>
         </div>
-        <p class="account-history-count">{{ orders_count }} ta buyurtma</p>
+        <p class="account-history-count">{{ orders_count }} {% trans 'ta buyurtma' %}</p>
       </div>
 
       {% if orders %}
@@ -94,32 +94,32 @@
           <span class="account-order-dot" aria-hidden="true"></span>
           <div class="account-order-head">
             <div class="account-order-title">
-              <h3>Buyurtma №{{ order.pk }}</h3>
+              <h3>{% trans 'Buyurtma' %} №{{ order.pk }}</h3>
               <time datetime="{{ order.created_at|date:'c' }}">{{ order.created_at|date:"j E Y" }} · {{ order.created_at|date:"H:i" }}</time>
             </div>
             {% if order.status == 'completed' %}
-              <span class="order-status order-status--completed">Keldi</span>
+              <span class="order-status order-status--completed">{% trans 'Keldi' %}</span>
             {% elif order.status == 'cancelled' %}
-              <span class="order-status order-status--cancelled">Bekor qilindi</span>
+              <span class="order-status order-status--cancelled">{% trans 'Bekor qilindi' %}</span>
             {% elif order.status == 'shipped' %}
-              <span class="order-status order-status--shipped">Yo‘lda</span>
+              <span class="order-status order-status--shipped">{% trans 'Yo‘lda' %}</span>
             {% elif order.status == 'confirmed' %}
-              <span class="order-status order-status--confirmed">Tasdiqlangan</span>
+              <span class="order-status order-status--confirmed">{% trans 'Tasdiqlangan' %}</span>
             {% else %}
-              <span class="order-status">Kutilmoqda</span>
+              <span class="order-status">{% trans 'Kutilmoqda' %}</span>
             {% endif %}
           </div>
           <ul class="account-order-items">
             {% for item in order.items.all %}
             <li>
               <span class="account-item-name">{{ item.product_name }}<em>× {{ item.quantity }}</em></span>
-              <strong>{{ item.subtotal_display }} so‘m</strong>
+              <strong>{{ item.subtotal_display }} {% trans 'so‘m' %}</strong>
             </li>
             {% endfor %}
           </ul>
           <div class="account-order-foot">
             <span>{{ order.get_payment_method_display }}</span>
-            <strong>Jami: {{ order.total_display }} so‘m</strong>
+            <strong>{% trans 'Jami:' %} {{ order.total_display }} {% trans 'so‘m' %}</strong>
           </div>
         </li>
         {% endfor %}
@@ -127,9 +127,9 @@
       {% else %}
       <div class="account-history-empty">
         <span class="account-empty-icon" aria-hidden="true"></span>
-        <h3>Hozircha xaridlar yo‘q</h3>
-        <p>Biror mahsulot tanlang — buyurtmalaringiz shu yerda sana va holati bilan ko‘rinadi.</p>
-        <a class="button button-dark" href="{% url 'home' %}#latest-title">Xarid qilish</a>
+        <h3>{% trans 'Hozircha xaridlar yo‘q' %}</h3>
+        <p>{% trans 'Biror mahsulot tanlang — buyurtmalaringiz shu yerda sana va holati bilan ko‘rinadi.' %}</p>
+        <a class="button button-dark" href="{% url 'home' %}#latest-title">{% trans 'Xarid qilish' %}</a>
       </div>
       {% endif %}
     </section>
