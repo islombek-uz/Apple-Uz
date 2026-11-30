@@ -1,13 +1,17 @@
 import html
 import json
+import logging
 import os
 import urllib.parse
 import urllib.request
 
 from django.conf import settings
+from django.contrib.auth.hashers import check_password, make_password
 from django.core.mail import send_mail
-from django.db import models
+from django.db import models, transaction
 from django.utils import timezone
+
+logger = logging.getLogger(__name__)
 
 
 class Category(models.Model):
@@ -73,10 +77,16 @@ class Profile(models.Model):
         ("bot", "Telegram bot"),
     ]
 
-    user = models.ForeignKey(
+    CODE_PURPOSE_CHOICES = [
+        ("register", "Ro‘yxatdan o‘tish"),
+        ("email_change", "Email almashtirish"),
+        ("password_reset", "Parolni tiklash"),
+    ]
+
+    user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         verbose_name="Foydalanuvchi",
-        related_name="profiles",
+        related_name="profile",
         on_delete=models.CASCADE,
     )
     avatar = models.ImageField("Profil rasmi", upload_to="avatars/", blank=True)
@@ -84,7 +94,13 @@ class Profile(models.Model):
     last_name = models.CharField("Familiya", max_length=80, blank=True)
     phone = models.CharField("Telefon raqami", max_length=20, blank=True)
     bio = models.CharField("Bio", max_length=500, blank=True)
-    activation_code = models.CharField("Tasdiqlash kodi", max_length=6, blank=True)
+    activation_code = models.CharField("Tasdiqlash kodi", max_length=128, blank=True)
+    code_purpose = models.CharField(
+        "Kod maqsadi",
+        max_length=32,
+        choices=CODE_PURPOSE_CHOICES,
+        blank=True,
+    )
     code_created_at = models.DateTimeField("Kod yuborilgan vaqt", null=True, blank=True)
     code_attempts = models.PositiveSmallIntegerField("Noto‘g‘ri urinishlar", default=0)
     telegram_chat_id = models.BigIntegerField("Telegram chat ID", null=True, blank=True, unique=True)
@@ -107,6 +123,23 @@ class Profile(models.Model):
         if self.code_created_at is None or self.code_attempts >= self.MAX_CODE_ATTEMPTS:
             return False
         return (timezone.now() - self.code_created_at).total_seconds() < 600
+
+    def set_activation_code(self, raw_code, purpose):
+        self.activation_code = make_password(raw_code)
+        self.code_purpose = purpose
+        self.code_created_at = timezone.now()
+        self.code_attempts = 0
+
+    def check_activation_code(self, raw_code, purpose):
+        if not raw_code or self.code_purpose != purpose or not self.activation_code:
+            return False
+        return check_password(raw_code, self.activation_code)
+
+    def clear_activation_code(self):
+        self.activation_code = ""
+        self.code_purpose = ""
+        self.code_created_at = None
+        self.code_attempts = 0
 
 
 def send_telegram_message(chat_id, text):
@@ -133,6 +166,7 @@ def send_telegram_message(chat_id, text):
         with urllib.request.urlopen(request, timeout=20) as response:
             return json.loads(response.read().decode("utf-8"))
     except Exception:
+        logger.exception("Telegram message to chat %s failed", chat_id)
         return None
 
 
@@ -165,20 +199,21 @@ def notify_registration_to_admin(user, source="site", telegram_data=None):
     admin_chat_id = os.environ.get("ADMIN_CHAT_ID")
     if not admin_chat_id:
         return None
-    user_name = getattr(user, "username", "") or "-"
-    email = getattr(user, "email", "") or "-"
-    first_name = profile.first_name or "-"
-    last_name = profile.last_name or "-"
-    username = profile.telegram_username or "-"
+    user_name = html.escape(getattr(user, "username", "") or "-")
+    email = html.escape(getattr(user, "email", "") or "-")
+    first_name = html.escape(profile.first_name or "-")
+    last_name = html.escape(profile.last_name or "-")
+    username = html.escape(profile.telegram_username or "-")
     chat_id_raw = telegram_data.get("chat_id") if telegram_data else None
-    chat_id = profile.telegram_chat_id or chat_id_raw or "-"
+    chat_id = html.escape(str(profile.telegram_chat_id or chat_id_raw or "-"))
+    source_label = html.escape(str(source or "-"))
     message = (
         "<b>Yangi foydalanuvchi ro'yxatdan o'tdi</b>\n"
         f"User: {user_name}\n"
         f"Email: {email}\n"
         f"Ism: {first_name}\n"
         f"Familiya: {last_name}\n"
-        f"Manba: {source}\n"
+        f"Manba: {source_label}\n"
         f"Telegram username: @{username if username != '-' else '-'}\n"
         f"Telegram chat ID: {chat_id}\n"
         f"Sana: {timezone.now().strftime('%Y-%m-%d %H:%M:%S')}"
@@ -187,9 +222,7 @@ def notify_registration_to_admin(user, source="site", telegram_data=None):
 
 
 def get_profile_for_user(user):
-    profile = Profile.objects.filter(user=user).order_by("pk").first()
-    if profile is None:
-        profile = Profile.objects.create(user=user)
+    profile, _created = Profile.objects.get_or_create(user=user)
     return profile
 
 
@@ -209,7 +242,7 @@ def notify_order_completed(order):
         )
 
     if order.user_id:
-        profile = Profile.objects.filter(user_id=order.user_id).order_by("pk").first()
+        profile = Profile.objects.filter(user_id=order.user_id).first()
         if profile and profile.telegram_chat_id:
             telegram_message = (
                 f"<b>Buyurtmangiz yetib keldi</b>\n"
@@ -273,7 +306,17 @@ class Order(models.Model):
         super().save(*args, **kwargs)
 
         if previous_status != "completed" and self.status == "completed":
-            notify_order_completed(self)
+            order_id = self.pk
+
+            def _notify():
+                try:
+                    order = type(self).objects.filter(pk=order_id).first()
+                    if order is not None:
+                        notify_order_completed(order)
+                except Exception:
+                    logger.exception("Order #%s completion notice failed", order_id)
+
+            transaction.on_commit(_notify)
 
     @property
     def total_display(self):

@@ -1,9 +1,11 @@
 import os
+import sys
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+RUNNING_TESTS = "test" in sys.argv
 
 
 def load_env_file():
@@ -25,11 +27,11 @@ def load_env_file():
 
 load_env_file()
 
-DEBUG = os.getenv("DEBUG", "True").lower() in {"1", "true", "yes", "on"}
+DEBUG = os.getenv("DEBUG", "False").lower() in {"1", "true", "yes", "on"}
 SECRET_KEY = os.getenv("SECRET_KEY", "").strip()
-if DEBUG and not SECRET_KEY:
+if (DEBUG or RUNNING_TESTS) and not SECRET_KEY:
     SECRET_KEY = "django-insecure-local-development-only"
-elif not DEBUG and (
+elif not DEBUG and not RUNNING_TESTS and (
     len(SECRET_KEY) < 50
     or SECRET_KEY.startswith("django-insecure-")
     or "replace-with" in SECRET_KEY.lower()
@@ -38,7 +40,9 @@ elif not DEBUG and (
         "Set SECRET_KEY to a generated random value of at least 50 characters when DEBUG=False."
     )
 
-SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", str(not DEBUG)).lower() in {
+SECURE_SSL_REDIRECT = os.getenv(
+    "SECURE_SSL_REDIRECT", str(not DEBUG and not RUNNING_TESTS)
+).lower() in {
     "1", "true", "yes", "on"
 }
 SESSION_COOKIE_SECURE = not DEBUG
@@ -151,6 +155,7 @@ AUTHENTICATION_BACKENDS = [
     "allauth.account.auth_backends.AuthenticationBackend",
 ]
 LOGIN_REDIRECT_URL = "/"
+ACCOUNT_ADAPTER = "store.adapters.StoreAccountAdapter"
 SOCIALACCOUNT_ADAPTER = "store.adapters.StoreSocialAccountAdapter"
 SOCIALACCOUNT_PROVIDERS = {
     "google": {
@@ -189,7 +194,7 @@ JAZZMIN_SETTINGS = {
         "auth.user": "fas fa-user",
         "auth.group": "fas fa-users",
     },
-    "show_ui_builder": True,
+    "show_ui_builder": False,
 }
 
 JAZZMIN_UI_TWEAKS = {

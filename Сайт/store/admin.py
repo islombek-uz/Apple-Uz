@@ -28,7 +28,8 @@ class ProductAdmin(admin.ModelAdmin):
 class ProfileAdmin(admin.ModelAdmin):
     list_display = ("user", "email", "code_attempts", "code_created_at")
     search_fields = ("user__username", "user__email")
-    readonly_fields = ("user", "activation_code", "code_attempts", "code_created_at")
+    exclude = ("activation_code", "code_purpose")
+    readonly_fields = ("user", "code_attempts", "code_created_at")
     list_select_related = ("user",)
 
     @admin.display(description="Email")

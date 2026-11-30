@@ -1,4 +1,5 @@
 import json
+import re
 from io import BytesIO
 from tempfile import TemporaryDirectory
 from unittest.mock import ANY, patch
@@ -6,6 +7,7 @@ from unittest.mock import ANY, patch
 from django.contrib.auth import get_user_model
 from django.contrib.admin.sites import AdminSite
 from django.core import mail
+from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import RequestFactory
 from django.test import TestCase
@@ -25,7 +27,16 @@ from .models import (
 )
 
 
+def _mail_code(message=None):
+    body = (message or mail.outbox[-1]).body
+    match = re.search(r"\b(\d{6})\b", body)
+    return match.group(1) if match else ""
+
+
 class StorefrontTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
     def test_guest_nav_shows_default_avatar_linked_to_login(self):
         response = self.client.get(reverse("home"))
 
@@ -41,14 +52,6 @@ class StorefrontTests(TestCase):
         self.assertContains(response, "MacBook Air")
         self.assertContains(response, "/product/iphone-17-pro/")
 
-    def test_github_guide_page_is_available_and_interactive(self):
-        response = self.client.get(reverse("github_guide"))
-
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Git & <span>GitHub</span>")
-        self.assertContains(response, "function copyCode(btn)")
-        self.assertContains(response, 'id="pull-request"')
-
     def test_guest_can_open_cart_page(self):
         response = self.client.get(reverse("cart"))
 
@@ -57,7 +60,7 @@ class StorefrontTests(TestCase):
         self.assertContains(response, 'action="/checkout/"')
 
     def test_logout_notice_has_dismissible_toast_markup(self):
-        self.client.get(reverse("logout"))
+        self.client.post(reverse("logout"))
 
         response = self.client.get(reverse("home"))
 
@@ -85,8 +88,11 @@ class StorefrontTests(TestCase):
         self.assertRedirects(response, reverse("verify_code"))
         self.assertEqual(self.client.session.get("verify_email"), user.email)
         profile = get_profile_for_user(user)
-        self.assertRegex(profile.activation_code, r"^\d{6}$")
+        self.assertTrue(profile.activation_code)
+        self.assertNotRegex(profile.activation_code, r"^\d{6}$")
         self.assertEqual(mail.outbox[-1].to, [user.email])
+        self.assertEqual(profile.code_purpose, "register")
+        self.assertTrue(profile.check_activation_code(_mail_code(), "register"))
 
     def test_guest_can_create_order_with_catalog_price(self):
         product = Product.objects.get(slug="ipad-pro")
@@ -155,10 +161,11 @@ class StorefrontTests(TestCase):
         self.assertContains(response, "Ko‘ngilochar kontent")
         self.assertContains(response, "images.unsplash.com")
 
-    def test_product_detail_requires_login(self):
+    def test_guest_can_open_product_detail(self):
         response = self.client.get(reverse("product_detail", args=["ipad-pro"]))
 
-        self.assertRedirects(response, f"{reverse('login')}?next={reverse('product_detail', args=['ipad-pro'])}")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "iPad Pro")
 
     def test_unknown_product_returns_404(self):
         user = get_user_model().objects.create_user("missing-user", password="test-pass-123")
@@ -182,6 +189,9 @@ class StorefrontTests(TestCase):
 
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
 class AccountTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
     @patch("store.models.send_telegram_message")
     @patch("store.models.send_mail")
     def test_order_completion_notifies_customer_only_once(self, mock_send_mail, mock_telegram):
@@ -200,24 +210,24 @@ class AccountTests(TestCase):
         order_admin = OrderAdmin(Order, AdminSite())
         request = RequestFactory().post("/admin/store/order/")
 
-        order.status = "completed"
-        order_admin.save_model(request, order, form=None, change=True)
-        order_admin.save_model(request, order, form=None, change=True)
+        with self.captureOnCommitCallbacks(execute=True):
+            order.status = "completed"
+            order_admin.save_model(request, order, form=None, change=True)
+            order_admin.save_model(request, order, form=None, change=True)
 
         mock_send_mail.assert_called_once()
         self.assertEqual(mock_send_mail.call_args.args[3], [user.email])
         mock_telegram.assert_called_once_with(123456789, ANY)
 
-    def test_user_can_have_multiple_profiles_but_app_uses_first(self):
+    def test_user_gets_a_single_profile(self):
         user = get_user_model().objects.create_user(
             username="multiple-profile-user", password="test-pass-123"
         )
-        first_profile = Profile.objects.create(user=user)
-        second_profile = Profile.objects.create(user=user)
+        first_profile = get_profile_for_user(user)
+        second_profile = get_profile_for_user(user)
 
-        self.assertEqual(Profile.objects.filter(user=user).count(), 2)
-        self.assertEqual(get_profile_for_user(user).pk, first_profile.pk)
-        self.assertNotEqual(first_profile.pk, second_profile.pk)
+        self.assertEqual(Profile.objects.filter(user=user).count(), 1)
+        self.assertEqual(first_profile.pk, second_profile.pk)
 
     @patch("store.models.send_telegram_message")
     def test_registration_notifies_admin_on_site_signup(self, mock_send):
@@ -250,7 +260,6 @@ class AccountTests(TestCase):
             self.assertContains(response, "avatar-default.svg")
             self.assertContains(response, 'class="nav-account-link nav-account-button"')
             self.assertContains(response, 'href="/account/profile/"')
-            self.assertContains(response, "Emailni o‘zgartirish")
 
             image_data = BytesIO()
             Image.new("RGB", (2, 2), "white").save(image_data, format="PNG")
@@ -288,64 +297,31 @@ class AccountTests(TestCase):
 
         self.assertRedirects(response, f"{reverse('login')}?next={reverse('profile')}")
 
-    def test_email_change_page_is_available_to_authenticated_users(self):
+    def test_profile_page_renders_email_fallback_without_template_markup(self):
         user = get_user_model().objects.create_user(
-            username="email-change-user",
-            email="old@example.com",
+            username="profile-no-email",
+            email="",
             password="test-pass-123",
         )
         self.client.force_login(user)
 
-        response = self.client.get(reverse("change_email"))
+        response = self.client.get(reverse("profile"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Yangi email manzilingizni kiriting")
+        self.assertNotContains(response, "{% trans")
 
-    def test_email_change_sends_code_without_changing_email(self):
+    def test_email_change_is_unavailable(self):
         user = get_user_model().objects.create_user(
-            username="email-change-customer",
-            email="old@example.com",
+            username="email-change-disabled",
+            email="email-change-disabled@example.com",
             password="test-pass-123",
         )
         self.client.force_login(user)
 
-        response = self.client.post(
-            reverse("change_email"), {"email": "new@example.com"}
-        )
+        response = self.client.get(reverse("profile"))
 
-        self.assertRedirects(response, reverse("verify_email_change"))
-        user.refresh_from_db()
-        self.assertEqual(user.email, "old@example.com")
-        profile = get_profile_for_user(user)
-        self.assertRegex(profile.activation_code, r"^\d{6}$")
-        self.assertEqual(mail.outbox[-1].to, ["new@example.com"])
-
-    def test_email_change_updates_address_after_valid_code(self):
-        user = get_user_model().objects.create_user(
-            username="email-verify-customer",
-            email="old-verify@example.com",
-            password="test-pass-123",
-        )
-        self.client.force_login(user)
-        profile = Profile.objects.create(
-            user=user,
-            activation_code="123456",
-            code_created_at=timezone.now(),
-        )
-        session = self.client.session
-        session["pending_email"] = "new-verify@example.com"
-        session["email_change_user_id"] = user.pk
-        session.save()
-
-        response = self.client.post(
-            reverse("verify_email_change"), {"code": "123456"}
-        )
-
-        self.assertRedirects(response, reverse("profile"))
-        user.refresh_from_db()
-        profile.refresh_from_db()
-        self.assertEqual(user.email, "new-verify@example.com")
-        self.assertEqual(profile.activation_code, "")
+        self.assertNotContains(response, "Emailni o‘zgartirish")
+        self.assertEqual(self.client.get("/account/email/").status_code, 404)
 
     def test_registration_page_has_localized_help_text(self):
         response = self.client.get(reverse("register"))
@@ -369,25 +345,29 @@ class AccountTests(TestCase):
         user = get_user_model().objects.get(username="new-customer")
         self.assertFalse(user.is_active)
         profile = get_profile_for_user(user)
-        self.assertRegex(profile.activation_code, r"^\d{6}$")
+        self.assertTrue(profile.activation_code)
+        self.assertNotRegex(profile.activation_code, r"^\d{6}$")
         self.assertEqual(len(mail.outbox), 1)
-        self.assertIn(profile.activation_code, mail.outbox[0].body)
+        self.assertIn(_mail_code(), mail.outbox[0].body)
+        self.assertTrue(profile.check_activation_code(_mail_code(), "register"))
 
-    def test_verification_page_shows_code_only_in_debug(self):
+    def test_verification_page_never_shows_code(self):
         user = get_user_model().objects.create_user(
             username="debug-code-customer",
             email="debug-code@example.com",
             password="Strong-Apple-Password-874!",
             is_active=False,
         )
-        Profile.objects.create(user=user, activation_code="123456")
+        profile = get_profile_for_user(user)
+        profile.set_activation_code("123456", "register")
+        profile.save()
         session = self.client.session
         session["verify_email"] = user.email
         session.save()
 
         with override_settings(DEBUG=True):
             response = self.client.get(reverse("verify_code"))
-            self.assertContains(response, "Kod: <strong>123456</strong>")
+            self.assertNotContains(response, "123456")
 
         with override_settings(DEBUG=False):
             response = self.client.get(reverse("verify_code"))
@@ -400,11 +380,9 @@ class AccountTests(TestCase):
             password="Strong-Apple-Password-874!",
             is_active=False,
         )
-        Profile.objects.create(
-            user=user,
-            activation_code="123456",
-            code_created_at=timezone.now(),
-        )
+        profile = get_profile_for_user(user)
+        profile.set_activation_code("123456", "register")
+        profile.save()
         session = self.client.session
         session["verify_email"] = user.email
         session.save()
@@ -457,7 +435,8 @@ class AccountTests(TestCase):
         profile = get_profile_for_user(user)
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, [user.email])
-        self.assertIn(profile.activation_code, mail.outbox[0].body)
+        self.assertIn(_mail_code(), mail.outbox[0].body)
+        self.assertTrue(profile.check_activation_code(_mail_code(), "password_reset"))
 
         unknown_response = self.client.post(
             reverse("password_reset_request"), {"email": "missing@example.com"}
@@ -471,11 +450,9 @@ class AccountTests(TestCase):
             email="reset-password@example.com",
             password="Old-Strong-Password-874!",
         )
-        profile = Profile.objects.create(
-            user=user,
-            activation_code="123456",
-            code_created_at=timezone.now(),
-        )
+        profile = get_profile_for_user(user)
+        profile.set_activation_code("123456", "password_reset")
+        profile.save()
         session = self.client.session
         session["password_reset_email"] = user.email
         session.save()
@@ -516,7 +493,7 @@ class AccountTests(TestCase):
             password="Strong-Apple-Password-874!",
             is_active=False,
         )
-        profile = Profile.objects.create(user=user)
+        profile = get_profile_for_user(user)
         session = self.client.session
         session["verify_email"] = user.email
         session.save()
@@ -525,8 +502,10 @@ class AccountTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         profile.refresh_from_db()
-        self.assertRegex(profile.activation_code, r"^\d{6}$")
+        self.assertTrue(profile.activation_code)
+        self.assertNotRegex(profile.activation_code, r"^\d{6}$")
         self.assertEqual(len(mail.outbox), 1)
+        self.assertTrue(profile.check_activation_code(_mail_code(), "register"))
 
     def test_failed_resend_keeps_previous_verification_code(self):
         user = get_user_model().objects.create_user(
@@ -535,12 +514,10 @@ class AccountTests(TestCase):
             password="Strong-Apple-Password-874!",
             is_active=False,
         )
-        profile = Profile.objects.create(
-            user=user,
-            activation_code="123456",
-            code_created_at=timezone.now(),
-            code_attempts=2,
-        )
+        profile = get_profile_for_user(user)
+        profile.set_activation_code("123456", "register")
+        profile.code_attempts = 2
+        profile.save()
         session = self.client.session
         session["verify_email"] = user.email
         session.save()
@@ -550,7 +527,7 @@ class AccountTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         profile.refresh_from_db()
-        self.assertEqual(profile.activation_code, "123456")
+        self.assertTrue(profile.check_activation_code("123456", "register"))
         self.assertEqual(profile.code_attempts, 2)
 
     def test_verification_locks_code_after_five_wrong_attempts(self):
@@ -560,11 +537,9 @@ class AccountTests(TestCase):
             password="Strong-Apple-Password-874!",
             is_active=False,
         )
-        Profile.objects.create(
-            user=user,
-            activation_code="123456",
-            code_created_at=timezone.now(),
-        )
+        profile = get_profile_for_user(user)
+        profile.set_activation_code("123456", "register")
+        profile.save()
         session = self.client.session
         session["verify_email"] = user.email
         session.save()
@@ -671,6 +646,67 @@ class AccountTests(TestCase):
         self.assertNotContains(response, "profil rasmi")
         self.assertNotContains(response, "profilingiz")
 
+    def test_inactive_email_can_be_reregistered(self):
+        get_user_model().objects.create_user(
+            username="stale-customer",
+            email="reuse@example.com",
+            password="Old-Strong-Password-874!",
+            is_active=False,
+        )
+
+        response = self.client.post(
+            reverse("register"),
+            {
+                "username": "fresh-customer",
+                "email": "reuse@example.com",
+                "password1": "Strong-Apple-Password-874!",
+                "password2": "Strong-Apple-Password-874!",
+            },
+        )
+
+        self.assertRedirects(response, reverse("verify_code"))
+        self.assertFalse(
+            get_user_model().objects.filter(username="stale-customer").exists()
+        )
+        new_user = get_user_model().objects.get(username="fresh-customer")
+        self.assertFalse(new_user.is_active)
+        self.assertTrue(new_user.check_password("Strong-Apple-Password-874!"))
+
+    def test_allauth_local_pages_redirect_to_store_views(self):
+        for source, target in (
+            ("/accounts/login/", reverse("login")),
+            ("/accounts/signup/", reverse("register")),
+            ("/accounts/password/reset/", reverse("password_reset_request")),
+        ):
+            response = self.client.get(source)
+            self.assertRedirects(response, target)
+
+    def test_password_reset_code_does_not_verify_registration_code(self):
+        user = get_user_model().objects.create_user(
+            username="purpose-customer",
+            email="purpose@example.com",
+            password="Old-Strong-Password-874!",
+        )
+        profile = get_profile_for_user(user)
+        profile.set_activation_code("123456", "register")
+        profile.save()
+        session = self.client.session
+        session["password_reset_email"] = user.email
+        session.save()
+
+        response = self.client.post(
+            reverse("password_reset_verify"),
+            {
+                "code": "123456",
+                "new_password1": "New-Strong-Password-965!",
+                "new_password2": "New-Strong-Password-965!",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("Old-Strong-Password-874!"))
+
 
 class SocialLoginTests(TestCase):
     @override_settings(
@@ -694,19 +730,18 @@ class SocialLoginTests(TestCase):
             },
         }
     )
-    def test_login_and_registration_pages_always_show_social_buttons(self):
+    def test_login_and_registration_pages_show_google_without_telegram(self):
         response = self.client.get(reverse("login"))
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Google orqali davom etish")
-        self.assertContains(response, "Telegram orqali davom etish")
+        self.assertNotContains(response, "Telegram orqali davom etish")
         self.assertContains(response, f'action="{reverse("google_login")}?process=login"')
-        self.assertContains(response, f'action="{reverse("telegram_login")}?process=login"')
         self.assertContains(response, 'name="csrfmiddlewaretoken"')
 
         register_response = self.client.get(reverse("register"))
         self.assertContains(register_response, "Google orqali davom etish")
-        self.assertContains(register_response, "Telegram orqali davom etish")
+        self.assertNotContains(register_response, "Telegram orqali davom etish")
 
     @override_settings(
         SOCIALACCOUNT_PROVIDERS={

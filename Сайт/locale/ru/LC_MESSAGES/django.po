@@ -9,496 +9,495 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"\n"
 
-msgid APPLE STORE · PREMIUM TEXNOLOGIYA
-msgstr APPLE STORE · PREMIUM ТЕХНОЛОГИИ
+msgid "APPLE STORE · PREMIUM TEXNOLOGIYA"
+msgstr "APPLE STORE · PREMIUM ТЕХНОЛОГИИ"
 
-msgid Apple Store
-msgstr Apple Store
+msgid "Apple Store"
+msgstr "Apple Store"
 
-msgid Apple Store advantages
-msgstr Преимущества Apple Store
+msgid "Apple Store advantages"
+msgstr "Преимущества Apple Store"
 
-msgid Apple Store tanlovi
-msgstr Выбор Apple Store
+msgid "Apple Store tanlovi"
+msgstr "Выбор Apple Store"
 
-msgid Apple Store · Buyurtma
-msgstr Apple Store · Заказ
+msgid "Apple Store · Buyurtma"
+msgstr "Apple Store · Заказ"
 
-msgid Apple Store · Kolleksiya
-msgstr Apple Store · Коллекция
+msgid "Apple Store · Kolleksiya"
+msgstr "Apple Store · Коллекция"
 
-msgid Apple Store — qurilmalarni kashf eting
-msgstr Apple Store — откройте для себя устройства
+msgid "Apple Store — qurilmalarni kashf eting"
+msgstr "Apple Store — откройте для себя устройства"
 
-msgid Apple bosh sahifa
-msgstr Главная страница Apple
+msgid "Apple bosh sahifa"
+msgstr "Главная страница Apple"
 
-msgid Apple hisobi
-msgstr Аккаунт Apple
+msgid "Apple hisobi"
+msgstr "Аккаунт Apple"
 
-msgid Apple mahsulotlari. Katta g’oyalar uchun.
-msgstr Продукция Apple. Для grandes идей.
+msgid "Apple mahsulotlari. Katta g’oyalar uchun."
+msgstr "Продукция Apple. Для grandes идей."
 
-msgid Apple — o'zingizga mosini toping
-msgstr Apple — подбери свой вариант
+msgid "Apple — o'zingizga mosini toping"
+msgstr "Apple — подбери свой вариант"
 
-msgid Asosiy ma'lumotlar
-msgstr Основная информация
+msgid "Asosiy ma'lumotlar"
+msgstr "Основная информация"
 
-msgid Asosiy navigatsiya
-msgstr Основная навигация
+msgid "Asosiy navigatsiya"
+msgstr "Основная навигация"
 
-msgid Barcha huquqlar himoyalangan.
-msgstr Все права защищены.
+msgid "Barcha huquqlar himoyalangan."
+msgstr "Все права защищены."
 
-msgid Barcha kategoriyalar
-msgstr Все категории
+msgid "Barcha kategoriyalar"
+msgstr "Все категории"
 
-msgid Barcha mahsulotlar
-msgstr Все товары
+msgid "Barcha mahsulotlar"
+msgstr "Все товары"
 
-msgid Batafsil
-msgstr Подробнее
+msgid "Batafsil"
+msgstr "Подробнее"
 
-msgid Batafsil ko'rish
-msgstr Посмотреть подробнее
+msgid "Batafsil ko'rish"
+msgstr "Посмотреть подробнее"
 
-msgid Bekor qilindi
-msgstr Отменено
+msgid "Bekor qilindi"
+msgstr "Отменено"
 
-msgid Bepul yetkazib berish · Qulay to'lov
-msgstr Бесплатная доставка · Удобная оплата
+msgid "Bepul yetkazib berish · Qulay to'lov"
+msgstr "Бесплатная доставка · Удобная оплата"
 
-msgid Bir qadam qoldi.
-msgstr Остался один шаг.
+msgid "Bir qadam qoldi."
+msgstr "Остался один шаг."
 
-msgid Bir sozlama qoldi.
-msgstr Осталась одна настройка.
+msgid "Bir sozlama qoldi."
+msgstr "Осталась одна настройка."
 
-msgid Biror mahsulot tanlang — buyurtmalaringiz shu yerda sana va holati bilan ko'rinadi.
-msgstr Выберите товар — ваши заказы здесь появятся с датой и статусом.
+msgid "Biror mahsulot tanlang — buyurtmalaringiz shu yerda sana va holati bilan ko'rinadi."
+msgstr "Выберите товар — ваши заказы здесь появятся с датой и статусом."
 
-msgid Boshqa manzil kiriting
-msgstr Введите другой адрес
+msgid "Boshqa manzil kiriting"
+msgstr "Введите другой адрес"
 
-msgid Boshqa nom yoki toifani qidirib ko'ring.
-msgstr Поищите другое имя или категорию.
+msgid "Boshqa nom yoki toifani qidirib ko'ring."
+msgstr "Поищите другое имя или категорию."
 
-msgid BotFather'dan olingan bot ID/tokenni kiriting va BotFather'da domenni ro'yxatdan o'tkazing.
-msgstr Введите ID/токен бота от BotFather и зарегистрируйте домен в BotFather.
+msgid "BotFather'dan olingan bot ID/tokenni kiriting va BotFather'da domenni ro'yxatdan o'tkazing."
+msgstr "Введите ID/токен бота от BotFather и зарегистрируйте домен в BotFather."
 
-msgid Brand hero section
-msgstr Брендовый герой
+msgid "Brand hero section"
+msgstr "Брендовый герой"
 
-msgid Brand metrics
-msgstr Метрики бренда
+msgid "Brand metrics"
+msgstr "Метрики бренда"
 
-msgid Buyurtma
-msgstr Заказ
+msgid "Buyurtma"
+msgstr "Заказ"
 
-msgid Buyurtmani tasdiqlash
-msgstr Подтвердить заказ
+msgid "Buyurtmani tasdiqlash"
+msgstr "Подтвердить заказ"
 
-msgid Chiqish
-msgstr Выйти
+msgid "Chiqish"
+msgstr "Выйти"
 
-msgid Client secret'ni chatga yoki frontend kodiga joylamang. `.env` Git'ga qo'shilmaydi.
-msgstr Не сообщайте Client secret в чат или клиентский код. `.env` не коммитьте в Git.
+msgid "Client secret'ni chatga yoki frontend kodiga joylamang. `.env` Git'ga qo'shilmaydi."
+msgstr "Не сообщайте Client secret в чат или клиентский код. `.env` не коммитьте в Git."
 
-msgid Do'kon
-msgstr Магазин
+msgid "Do'kon"
+msgstr "Магазин"
 
-msgid Do'konga qaytish
-msgstr Вернуться в магазин
+msgid "Do'konga qaytish"
+msgstr "Вернуться в магазин"
 
-msgid Email ko'rsatilmagan
-msgstr Email не указан
+msgid "Email ko'rsatilmagan"
+msgstr "Email не указан"
 
-msgid Email manzili
-msgstr Адрес электронной почты
+msgid "Email manzili"
+msgstr "Адрес электронной почты"
 
-msgid Email noto'g'ri?
-msgstr Неверный email?
+msgid "Email noto'g'ri?"
+msgstr "Неверный email?"
 
-msgid Email yuborish sozlanmagan: sinov kodi server terminalida ko'rinadi, inboxga yuborilmaydi.
-msgstr Отправка email не настроена: проверочный код виден в терминале сервера, в почтовый ящик не приходит.
+msgid "Email yuborish sozlanmagan: sinov kodi server terminalida ko'rinadi, inboxga yuborilmaydi."
+msgstr "Отправка email не настроена: проверочный код виден в терминале сервера, в почтовый ящик не приходит."
 
-msgid Emailingizni tasdiqlang.
-msgstr Подтвердите email.
+msgid "Emailingizni tasdiqlang."
+msgstr "Подтвердите email."
 
-msgid Emailni o'zgartirish
-msgstr Сменить email
+msgid "Emailni o'zgartirish"
+msgstr "Сменить email"
 
-msgid Emailni qayta kiritish
-msgstr Ввести email повторно
+msgid "Emailni qayta kiritish"
+msgstr "Ввести email повторно"
 
-msgid Emailni tasdiqlash — Apple
-msgstr Подтверждение email — Apple
+msgid "Emailni tasdiqlash — Apple"
+msgstr "Подтверждение email — Apple"
 
-msgid Fast delivery
-msgstr Быстрая доставка
+msgid "Fast delivery"
+msgstr "Быстрая доставка"
 
-msgid Filtrlash
-msgstr Фильтровать
+msgid "Filtrlash"
+msgstr "Фильтровать"
 
-msgid Foydalanuvchi rasmi
-msgstr Фото пользователя
+msgid "Foydalanuvchi rasmi"
+msgstr "Фото пользователя"
 
-msgid Google orqali davom etish
-msgstr Продолжить с Google
+msgid "Google orqali davom etish"
+msgstr "Продолжить с Google"
 
-msgid Hammasi
-msgstr Все
+msgid "Hammasi"
+msgstr "Все"
 
-msgid Har bir mahsulot ishlash, qulaylik va estetikani bir joyga birlashtiradi.
-msgstr Каждый продукт сочетает функциональность, удобство и эстетику.
+msgid "Har bir mahsulot ishlash, qulaylik va estetikani bir joyga birlashtiradi."
+msgstr "Каждый продукт сочетает функциональность, удобство и эстетику."
 
-msgid Hisob yaratish
-msgstr Создать аккаунт
+msgid "Hisob yaratish"
+msgstr "Создать аккаунт"
 
-msgid Hisob yaratish — Apple
-msgstr Создание аккаунта — Apple
+msgid "Hisob yaratish — Apple"
+msgstr "Создание аккаунта — Apple"
 
-msgid Hisob yaratish. Email manzilingizga tasdiqlash kodi yuboramiz.
-msgstr Создайте аккаунт. Мы отправим код подтверждения на вашу почту.
+msgid "Hisob yaratish. Email manzilingizga tasdiqlash kodi yuboramiz."
+msgstr "Создайте аккаунт. Мы отправим код подтверждения на вашу почту."
 
-msgid Hisobga kirish
-msgstr Войти в аккаунт
+msgid "Hisobga kirish"
+msgstr "Войти в аккаунт"
 
-msgid Hisobga kirish — Apple
-msgstr Вход в аккаунт — Apple
+msgid "Hisobga kirish — Apple"
+msgstr "Вход в аккаунт — Apple"
 
-msgid Hisobim
-msgstr Мой аккаунт
+msgid "Hisobim"
+msgstr "Мой аккаунт"
 
-msgid Hisobim — Apple
-msgstr Мой аккаунт — Apple
+msgid "Hisobim — Apple"
+msgstr "Мой аккаунт — Apple"
 
-msgid Hisobimga o'tish
-msgstr Перейти в мой аккаунт
+msgid "Hisobimga o'tish"
+msgstr "Перейти в мой аккаунт"
 
-msgid Hisobingiz bormi?
-msgstr Уже есть аккаунт?
+msgid "Hisobingiz bormi?"
+msgstr "Уже есть аккаунт?"
 
-msgid Hisobingiz emailini kiriting. Agar manzil hisobga bog'langan bo'lsa, unga tasdiqlash kodi yuboramiz.
-msgstr Введите email своего аккаунта. Если адрес привязан, отправим код подтверждения.
+msgid "Hisobingiz emailini kiriting. Agar manzil hisobga bog'langan bo'lsa, unga tasdiqlash kodi yuboramiz."
+msgstr "Введите email своего аккаунта. Если адрес привязан, отправим код подтверждения."
 
-msgid Hisobingizga kiring
-msgstr Войдите в свой аккаунт
+msgid "Hisobingizga kiring"
+msgstr "Войдите в свой аккаунт"
 
-msgid Hisobingizni boshqaring
-msgstr Управляйте своим аккаунтом
+msgid "Hisobingizni boshqaring"
+msgstr "Управляйте своим аккаунтом"
 
-msgid Hozircha xaridlar yo'q
-msgstr Пока нет покупок
+msgid "Hozircha xaridlar yo'q"
+msgstr "Пока нет покупок"
 
-msgid Jami
-msgstr Итого
+msgid "Jami"
+msgstr "Итого"
 
-msgid Jami xarid
-msgstr Всего покупок
+msgid "Jami xarid"
+msgstr "Всего покупок"
 
-msgid Jami:
-msgstr Итого:
+msgid "Jami:"
+msgstr "Итого:"
 
-msgid Joriy rasmini o'chirish
-msgstr Удалить текущее фото
+msgid "Joriy rasmini o'chirish"
+msgstr "Удалить текущее фото"
 
-msgid Kashf qilishga arziydi.
-msgstr Готово к открытию.
+msgid "Kashf qilishga arziydi."
+msgstr "Готово к открытию."
 
-msgid Katalogdan mahsulot nomi bo'yicha qidiring.
-msgstr Ищите товар по названию в каталоге.
+msgid "Katalogdan mahsulot nomi bo'yicha qidiring."
+msgstr "Ищите товар по названию в каталоге."
 
-msgid Katalogni ko'rish
-msgstr Посмотреть каталог
+msgid "Katalogni ko'rish"
+msgstr "Посмотреть каталог"
 
-msgid Kategoriya
-msgstr Категория
+msgid "Kategoriya"
+msgstr "Категория"
 
-msgid Keldi
-msgstr Доставлено
+msgid "Keldi"
+msgstr "Доставлено"
 
-msgid Kiring yoki yangi hisob yarating.
-msgstr Войдите или создайте новый аккаунт.
+msgid "Kiring yoki yangi hisob yarating."
+msgstr "Войдите или создайте новый аккаунт."
 
-msgid Kirish
-msgstr Войти
+msgid "Kirish"
+msgstr "Войти"
 
-msgid Kirish sahifasiga qaytish
-msgstr Вернуться на страницу входа
+msgid "Kirish sahifasiga qaytish"
+msgstr "Вернуться на страницу входа"
 
-msgid Kirishga qaytish
-msgstr Вернуться к входу
+msgid "Kirishga qaytish"
+msgstr "Вернуться к входу"
 
-msgid Ko'rsatilmagan
-msgstr Не показано
+msgid "Ko'rsatilmagan"
+msgstr "Не показано"
 
-msgid Kutilmoqda
-msgstr Ожидается
+msgid "Kutilmoqda"
+msgstr "Ожидается"
 
-msgid Mahsulot haqida
-msgstr О товаре
+msgid "Mahsulot haqida"
+msgstr "О товаре"
 
-msgid Mahsulot qidirish
-msgstr Поиск товара
+msgid "Mahsulot qidirish"
+msgstr "Поиск товара"
 
-msgid Mahsulot toifalari
-msgstr Категории товаров
+msgid "Mahsulot toifalari"
+msgstr "Категории товаров"
 
-msgid Mahsulot topilmadi
-msgstr Товар не найден
+msgid "Mahsulot topilmadi"
+msgstr "Товар не найден"
 
-msgid Mahsulotlar
-msgstr Товары
+msgid "Mahsulotlar"
+msgstr "Товары"
 
-msgid Mahsulotlar — Apple Store
-msgstr Товары — Apple Store
+msgid "Mahsulotlar — Apple Store"
+msgstr "Товары — Apple Store"
 
-msgid Mahsulotlarni expertlar tavsiyasi bilan tanlash, topish va xarid qilish osonroq.
-msgstr Выбирайте, находите и покупайте товары по рекомендации экспертов гораздо проще.
+msgid "Mahsulotlarni expertlar tavsiyasi bilan tanlash, topish va xarid qilish osonroq."
+msgstr "Выбирайте, находите и покупайте товары по рекомендации экспертов гораздо проще."
 
-msgid Mahsulotlarni ko'rish
-msgstr Посмотреть товары
+msgid "Mahsulotlarni ko'rish"
+msgstr "Посмотреть товары"
 
-msgid Mahsulotni qayta savatga qo'shing.
-msgstr Добавьте товар в корзину повторно.
+msgid "Mahsulotni qayta savatga qo'shing."
+msgstr "Добавьте товар в корзину повторно."
 
-msgid Mavjud bo'lmagan mahsulot
-msgstr Товар недоступен
+msgid "Mavjud bo'lmagan mahsulot"
+msgstr "Товар недоступен"
 
-msgid Menyuni ochish
-msgstr Открыть меню
+msgid "Menyuni ochish"
+msgstr "Открыть меню"
 
-msgid Miqdor 1 dan 99 gacha bo'lishi kerak.
-msgstr Количество должно быть от 1 до 99.
+msgid "Miqdor 1 dan 99 gacha bo'lishi kerak."
+msgstr "Количество должно быть от 1 до 99."
 
-msgid Model
-msgstr Модель
+msgid "Model"
+msgstr "Модель"
 
-msgid Muhim jihatlari
-msgstr Ключевые моменты
+msgid "Muhim jihatlari"
+msgstr "Ключевые моменты"
 
-msgid Narx
-msgstr Цена
+msgid "Narx"
+msgstr "Цена"
 
-msgid New
-msgstr Новинка
+msgid "New"
+msgstr "Новинка"
 
-msgid O'chirish
-msgstr Удалить
+msgid "O'chirish"
+msgstr "Удалить"
 
-msgid O'zingizga mosini toping.
-msgstr Подберите свой вариант.
+msgid "O'zingizga mosini toping."
+msgstr "Подберите свой вариант."
 
-msgid Oxirgi xarid
-msgstr Последняя покупка
+msgid "Oxirgi xarid"
+msgstr "Последняя покупка"
 
-msgid Parolni esladingizmi?
-msgstr Забыли пароль?
+msgid "Parolni esladingizmi?"
+msgstr "Забыли пароль?"
 
-msgid Parolni tiklash — Apple
-msgstr Восстановление пароля — Apple
+msgid "Parolni tiklash — Apple"
+msgstr "Восстановление пароля — Apple"
 
-msgid Parolni tiklash.
-msgstr Восстановить пароль.
+msgid "Parolni tiklash."
+msgstr "Восстановить пароль."
 
-msgid Parolni unutdingizmi?
-msgstr Забыли пароль?
+msgid "Parolni unutdingizmi?"
+msgstr "Забыли пароль?"
 
-msgid Parolni yangilash
-msgstr Обновить пароль
+msgid "Parolni yangilash"
+msgstr "Обновить пароль"
 
-msgid Premium xayriya
-msgstr Премиум-забота
+msgid "Premium xayriya"
+msgstr "Премиум-забота"
 
-msgid ProMotion • A18 • Titanium
-msgstr ProMotion • A18 • Титан
+msgid "ProMotion • A18 • Titanium"
+msgstr "ProMotion • A18 • Титан"
 
-msgid Qayta ro'yxatdan o'ting
-msgstr Пройдите регистрацию снова
+msgid "Qayta ro'yxatdan o'ting"
+msgstr "Пройдите регистрацию снова"
 
-msgid Qidirish
-msgstr Искать
+msgid "Qidirish"
+msgstr "Искать"
 
-msgid Qidiruv yoki kategoriya filtrini o'zgartirib ko'ring.
-msgstr Измените поиск или фильтр категории.
+msgid "Qidiruv yoki kategoriya filtrini o'zgartirib ko'ring."
+msgstr "Измените поиск или фильтр категории."
 
-msgid Qisqa tavsif
-msgstr Краткое описание
+msgid "Qisqa tavsif"
+msgstr "Краткое описание"
 
-msgid Qurilmalarni solishtiring
-msgstr Сравните устройства
+msgid "Qurilmalarni solishtiring"
+msgstr "Сравните устройства"
 
-msgid Rang
-msgstr Цвет
+msgid "Rang"
+msgstr "Цвет"
 
-msgid Ro'yxatdan o'tgan email manzilingizni kiriting. Hisob hali tasdiqlanmagan bo'lsa, yangi kod yuboramiz.
-msgstr Введите зарегистрированный email. Если аккаунт не подтверждён, отправим новый код.
+msgid "Ro'yxatdan o'tgan email manzilingizni kiriting. Hisob hali tasdiqlanmagan bo'lsa, yangi kod yuboramiz."
+msgstr "Введите зарегистрированный email. Если аккаунт не подтверждён, отправим новый код."
 
-msgid Ro'yxatdan o'tish
-msgstr Регистрация
+msgid "Ro'yxatdan o'tish"
+msgstr "Регистрация"
 
-msgid Saqlash
-msgstr Сохранить
+msgid "Saqlash"
+msgstr "Сохранить"
 
-msgid Savat
-msgstr Корзина
+msgid "Savat"
+msgstr "Корзина"
 
-msgid Savat — Apple
-msgstr Корзина — Apple
+msgid "Savat — Apple"
+msgstr "Корзина — Apple"
 
-msgid Savatga qo'shish
-msgstr Добавить в корзину
+msgid "Savatga qo'shish"
+msgstr "Добавить в корзину"
 
-msgid Savatingiz hozircha bo'sh.
-msgstr Ваша корзина пока пуста.
+msgid "Savatingiz hozircha bo'sh."
+msgstr "Ваша корзина пока пуста."
 
-msgid Savatingiz.
-msgstr Ваша корзина.
+msgid "Savatingiz."
+msgstr "Ваша корзина."
 
-msgid Server muhitiga <code>{{ client_id_env }}</code> va <code>{{ secret_env }}</code> qiymatlarini qo'shing.
-msgstr В серверную среду добавьте значения <code>{{ client_id_env }}</code> и <code>{{ secret_env }}</code>.
+msgid "Server muhitiga <code>{{ client_id_env }}</code> va <code>{{ secret_env }}</code> qiymatlarini qo'shing."
+msgstr "В серверную среду добавьте значения <code>{{ client_id_env }}</code> и <code>{{ secret_env }}</code>."
 
-msgid Shaxsiy ma'lumotlar
-msgstr Личные данные
+msgid "Shaxsiy ma'lumotlar"
+msgstr "Личные данные"
 
-msgid Smarter everyday essentials.
-msgstr Умные повседневные вещи.
+msgid "Smarter everyday essentials."
+msgstr "Умные повседневные вещи."
 
-msgid So'ng Django serverini qayta ishga tushirib, yana urinib ko'ring.
-msgstr Затем перезапустите сервер Django и попробуйте снова.
+msgid "So'ng Django serverini qayta ishga tushirib, yana urinib ko'ring."
+msgstr "Затем перезапустите сервер Django и попробуйте снова."
 
-msgid Sozlamalar
-msgstr Настройки
+msgid "Sozlamalar"
+msgstr "Настройки"
 
-msgid Tanlashda yordam kerakmi?
-msgstr Нужна помощь с выбором?
+msgid "Tanlashda yordam kerakmi?"
+msgstr "Нужна помощь с выбором?"
 
-msgid Tarix
-msgstr История
+msgid "Tarix"
+msgstr "История"
 
-msgid Tasdiqlangan
-msgstr Подтверждено
+msgid "Tasdiqlangan"
+msgstr "Подтверждено"
 
-msgid Tasdiqlash
-msgstr Подтвердить
+msgid "Tasdiqlash"
+msgstr "Подтвердить"
 
-msgid Tasdiqlash kodi kelmadimi?
-msgstr Код не пришёл?
+msgid "Tasdiqlash kodi kelmadimi?"
+msgstr "Код не пришёл?"
 
-msgid Tasdiqlash kodini yuborish
-msgstr Отправить код подтверждения
+msgid "Tasdiqlash kodini yuborish"
+msgstr "Отправить код подтверждения"
 
-msgid Telegram orqali davom etish
-msgstr Продолжить с Telegram
+msgid "Telegram orqali davom etish"
+msgstr "Продолжить с Telegram"
 
-msgid Texnologiya va qulaylik
-msgstr Технологии и удобство
+msgid "Texnologiya va qulaylik"
+msgstr "Технологии и удобство"
 
-msgid Til
-msgstr Язык
+msgid "Til"
+msgstr "Язык"
 
-msgid Tilni tanlash
-msgstr Выберите язык
+msgid "Tilni tanlash"
+msgstr "Выберите язык"
 
-msgid To'lov demo rejimida simulyatsiya qilinadi. Haqiqiy pul yechilmaydi.
-msgstr Оплата имитируется в демо-режиме. Реальные деньги не списываются.
+msgid "To'lov demo rejimida simulyatsiya qilinadi. Haqiqiy pul yechilmaydi."
+msgstr "Оплата имитируется в демо-режиме. Реальные деньги не списываются."
 
-msgid Toifalarni ko'rib, sizga mosini tanlang.
-msgstr Посмотрите категории и выберите свой вариант.
+msgid "Toifalarni ko'rib, sizga mosini tanlang."
+msgstr "Посмотрите категории и выберите свой вариант."
 
-msgid Tozalash
-msgstr Очистить
+msgid "Tozalash"
+msgstr "Очистить"
 
-msgid Xabarni yopish
-msgstr Закрыть сообщение
+msgid "Xabarni yopish"
+msgstr "Закрыть сообщение"
 
-msgid Xarid qilish
-msgstr Оформить покупку
+msgid "Xarid qilish"
+msgstr "Оформить покупку"
 
-msgid Xarid qilish bo'limlari
-msgstr Разделы покупок
+msgid "Xarid qilish bo'limlari"
+msgstr "Разделы покупок"
 
-msgid Xaridlar tarixi
-msgstr История покупок
+msgid "Xaridlar tarixi"
+msgstr "История покупок"
 
-msgid Xaridlaringiz va saqlangan ma'lumotlaringiz uchun hisobingizga kiring.
-msgstr Войдите в аккаунт для доступа к своим покупкам и сохранённым данным.
+msgid "Xaridlaringiz va saqlangan ma'lumotlaringiz uchun hisobingizga kiring."
+msgstr "Войдите в аккаунт для доступа к своим покупкам и сохранённым данным."
 
-msgid Xavfsizlik
-msgstr Безопасность
+msgid "Xavfsizlik"
+msgstr "Безопасность"
 
-msgid Xush kelibsiz.
-msgstr Добро пожаловать.
+msgid "Xush kelibsiz."
+msgstr "Добро пожаловать."
 
-msgid Yangi avlod texnologiyasi
-msgstr Технологии нового поколения
+msgid "Yangi avlod texnologiyasi"
+msgstr "Технологии нового поколения"
 
-msgid Yangi hisob kerakmi?
-msgstr Нужен новый аккаунт?
+msgid "Yangi hisob kerakmi?"
+msgstr "Нужен новый аккаунт?"
 
-msgid Yangi imkoniyatlarni toping
-msgstr Найдите новые возможности
+msgid "Yangi imkoniyatlarni toping"
+msgstr "Найдите новые возможности"
 
-msgid Yangi kelganlar
-msgstr Новинки
+msgid "Yangi kelganlar"
+msgstr "Новинки"
 
-msgid Yangi kod yuboramiz.
-msgstr Мы отправим новый код.
+msgid "Yangi kod yuboramiz."
+msgstr "Мы отправим новый код."
 
-msgid Yangi kod yuborish
-msgstr Отправить новый код
+msgid "Yangi kod yuborish"
+msgstr "Отправить новый код"
 
-msgid Yangi parol yarating.
-msgstr Создайте новый пароль.
+msgid "Yangi parol yarating."
+msgstr "Создайте новый пароль."
 
-msgid Yangi parol — Apple
-msgstr Новый пароль — Apple
+msgid "Yangi parol — Apple"
+msgstr "Новый пароль — Apple"
 
-msgid Yaxshi tanlov uchun kerakli hammasi.
-msgstr Всё необходимое для хорошего выбора.
+msgid "Yaxshi tanlov uchun kerakli hammasi."
+msgstr "Всё необходимое для хорошего выбора."
 
-msgid Yetkazib berish ma'lumotlari
-msgstr Данные для доставки
+msgid "Yetkazib berish ma'lumotlari"
+msgstr "Данные для доставки"
 
-msgid Yo'lda
-msgstr В пути
+msgid "Yo'lda"
+msgstr "В пути"
 
-msgid Zayavkalarni tezkor ishlov berish va yetkazib berish orqali qulay xaridni ta'minlaymiz.
-msgstr Мы быстро обрабатываем заявки и доставляем, чтобы покупка была удобной.
+msgid "Zayavkalarni tezkor ishlov berish va yetkazib berish orqali qulay xaridni ta'minlaymiz."
+msgstr "Мы быстро обрабатываем заявки и доставляем, чтобы покупка была удобной."
 
-msgid iPhone Pro
-msgstr iPhone Pro
+msgid "iPhone Pro"
+msgstr "iPhone Pro"
 
-msgid iPhone, Mac, iPad, Watch va AirPods uchun tanlangan, kuchli va minimal dizayndagi mahsulotlar. Mavjud vaqtni tejaydigan, sifatli va qulay yechimlar.
-msgstr Отобранные мощные и минималистичные продукты для iPhone, Mac, iPad, Watch и AirPods. Экономящие время, качественные и удобные решения.
+msgid "iPhone, Mac, iPad, Watch va AirPods uchun tanlangan, kuchli va minimal dizayndagi mahsulotlar. Mavjud vaqtni tejaydigan, sifatli va qulay yechimlar."
+msgstr "Отобранные мощные и минималистичные продукты для iPhone, Mac, iPad, Watch и AirPods. Экономящие время, качественные и удобные решения."
 
-msgid mijoz bahosi
-msgstr оценка покупателя
+msgid "mijoz bahosi"
+msgstr "оценка покупателя"
 
-msgid miqdorini kamaytirish
-msgstr уменьшить количество
+msgid "miqdorini kamaytirish"
+msgstr "уменьшить количество"
 
-msgid miqdorini oshirish
-msgstr увеличить количество
+msgid "miqdorini oshirish"
+msgstr "увеличить количество"
 
-msgid muvaffaqiyatli buyurtma
-msgstr успешных заказов
+msgid "muvaffaqiyatli buyurtma"
+msgstr "успешных заказов"
 
-msgid orqali kirish
-msgstr вход через
+msgid "orqali kirish"
+msgstr "вход через"
 
-msgid so'm
-msgstr сум
+msgid "so'm"
+msgstr "сум"
 
-msgid sozlash kerak
-msgstr требуется настройка
+msgid "sozlash kerak"
+msgstr "требуется настройка"
 
-msgid ta buyurtma
-msgstr заказ
+msgid "ta buyurtma"
+msgstr "заказ"
 
-msgid yetkazib berish
-msgstr доставка
+msgid "yetkazib berish"
+msgstr "доставка"

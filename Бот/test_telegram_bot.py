@@ -16,7 +16,11 @@ class TelegramBotTests(unittest.TestCase):
         response = BytesIO(
             b'{"ok": false, "error_code": 409, "description": "Webhook is active"}'
         )
-        with patch.object(telegram_bot.urllib.request, "urlopen", return_value=response):
+        with (
+            patch.object(telegram_bot, "BOT_TOKEN", "test-token"),
+            patch.object(telegram_bot, "BASE_URL", "https://api.telegram.org/bottest-token"),
+            patch.object(telegram_bot.urllib.request, "urlopen", return_value=response),
+        ):
             with self.assertRaisesRegex(RuntimeError, "409.*Webhook is active"):
                 telegram_bot.api_request("getMe")
 
@@ -27,11 +31,20 @@ class TelegramBotTests(unittest.TestCase):
             patch.object(telegram_bot, "send_message") as send,
         ):
             profile_filter.return_value.first.return_value = None
-            telegram_bot.handle_message(
-                {"chat": {"id": 17}, "text": "/start@different_bot"}
-            )
+            with patch.object(
+                telegram_bot,
+                "create_user_from_telegram",
+                return_value=(object(), "ok"),
+            ), patch.object(
+                telegram_bot,
+                "catalog_page",
+                return_value=("Xush kelibsiz", None),
+            ):
+                telegram_bot.handle_message(
+                    {"chat": {"id": 17, "username": "demo", "first_name": "Demo"}, "text": "/start@different_bot"}
+                )
 
-        self.assertIn("Xush kelibsiz", send.call_args.args[1])
+        self.assertIn("Xush kelibsiz", send.call_args_list[0].args[1])
 
     def test_startup_rejects_an_active_webhook(self):
         with (

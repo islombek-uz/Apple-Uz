@@ -9,8 +9,18 @@ import urllib.request
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-SITE_DIR = PROJECT_ROOT / "Сайт"
-BOT_DIR = PROJECT_ROOT / "Бот"
+BOT_DIR = Path(__file__).resolve().parent
+
+
+def _discover_site_dir():
+    for name in ("Сайт", "site", "Site"):
+        candidate = PROJECT_ROOT / name
+        if (candidate / "manage.py").exists():
+            return candidate
+    return PROJECT_ROOT / "Сайт"
+
+
+SITE_DIR = _discover_site_dir()
 
 
 def load_env_file():
@@ -51,11 +61,13 @@ def main_menu_keyboard(chat_id):
 BOT_TEXT = {
     "uz": {
         "language": "Tilni tanlang:", "welcome_registered": "Xush kelibsiz! Siz ro'yxatdan o'tgansiz.",
-        "welcome": "Xush kelibsiz, Apple Store botiga!\n\nRo'yxatdan o'tish uchun: Ism|haqiqiy email",
+        "welcome": "Xush kelibsiz, Apple Store botiga!\n\nHisob Telegram orqali yaratiladi. Email kiritish shart emas.",
         "help": "Buyruqlar:\n/catalog — katalog\n/language — tilni almashtirish\n/site — sayt",
         "catalog": "Do'kon katalogi", "empty": "Mahsulotlar yo'q.", "not_found": "Mahsulot topilmadi.",
         "previous": "Oldingi", "next": "Keyingi", "all": "Barcha mahsulotlar", "back": "Natijalarga qaytish",
-        "invalid_email": "Email noto'g'ri formatda.", "registered": "Siz allaqon ro'yxatdan o'tgansiz.",
+        "invalid_email": "Email noto'g'ri formatda.", "registered": "Siz allaqachon ro'yxatdan o'tgansiz.",
+        "orders_unregistered": "Avval botda ro'yxatdan o'ting. /start ni bosing.",
+        "added_to_cart": "Savatga qo‘shildi.",
         "congratulations": "Tabriklaymiz! Ro'yxatdan o'tdingiz.", "site": "Do'kon sayti",
         "menu_catalog": "📦 Katalog", "menu_search": "🔎 Qidirish", "menu_cart": "🛒 Savat",
         "menu_orders": "📋 Buyurtmalar", "menu_delivery": "🚚 Yetkazib berish", "menu_support": "🆘 Yordam",
@@ -65,11 +77,13 @@ BOT_TEXT = {
     },
     "ru": {
         "language": "Выберите язык:", "welcome_registered": "С возвращением! Вы уже зарегистрированы.",
-        "welcome": "Добро пожаловать в бот Apple Store!\n\nДля регистрации: Имя|реальный email",
+        "welcome": "Добро пожаловать в бот Apple Store!\n\nАккаунт создаётся через Telegram. Email не требуется.",
         "help": "Команды:\n/catalog — каталог\n/language — сменить язык\n/site — сайт",
         "catalog": "Каталог магазина", "empty": "Товаров пока нет.", "not_found": "Товары не найдены.",
         "previous": "Назад", "next": "Далее", "all": "Все товары", "back": "Вернуться к результатам",
         "invalid_email": "Неверный формат email.", "registered": "Вы уже зарегистрированы.",
+        "orders_unregistered": "Сначала зарегистрируйтесь в боте. Нажмите /start.",
+        "added_to_cart": "Добавлено в корзину.",
         "congratulations": "Поздравляем! Вы зарегистрированы.", "site": "Сайт магазина",
         "menu_catalog": "📦 Каталог", "menu_search": "🔎 Поиск", "menu_cart": "🛒 Корзина",
         "menu_orders": "📋 Заказы", "menu_delivery": "🚚 Доставка", "menu_support": "🆘 Поддержка",
@@ -79,11 +93,13 @@ BOT_TEXT = {
     },
     "en": {
         "language": "Choose language:", "welcome_registered": "Welcome back! You are already registered.",
-        "welcome": "Welcome to the Apple Store bot!\n\nTo register: Name|real email",
+        "welcome": "Welcome to the Apple Store bot!\n\nYour account is created via Telegram. No email is required.",
         "help": "Commands:\n/catalog — catalog\n/language — change language\n/site — website",
         "catalog": "Store catalog", "empty": "There are no products yet.", "not_found": "No products found.",
         "previous": "Previous", "next": "Next", "all": "All products", "back": "Back to results",
         "invalid_email": "Invalid email format.", "registered": "You are already registered.",
+        "orders_unregistered": "Please register in the bot first. Tap /start.",
+        "added_to_cart": "Added to cart.",
         "congratulations": "Congratulations! You are registered.", "site": "Store website",
         "menu_catalog": "📦 Catalog", "menu_search": "🔎 Search", "menu_cart": "🛒 Cart",
         "menu_orders": "📋 Orders", "menu_delivery": "🚚 Delivery", "menu_support": "🆘 Support",
@@ -93,11 +109,13 @@ BOT_TEXT = {
     },
     "fr": {
         "language": "Choisissez la langue:", "welcome_registered": "Bienvenue ! Vous êtes déjà inscrit.",
-        "welcome": "Bienvenue sur le bot Apple Store !\n\nPour vous inscrire : Nom|email valide",
+        "welcome": "Bienvenue sur le bot Apple Store !\n\nLe compte est créé via Telegram. Aucun e-mail n'est requis.",
         "help": "Commandes :\n/catalog — catalogue\n/language — changer de langue\n/site — site web",
         "catalog": "Catalogue", "empty": "Aucun produit pour le moment.", "not_found": "Aucun produit trouvé.",
         "previous": "Précédent", "next": "Suivant", "all": "Tous les produits", "back": "Retour aux résultats",
         "invalid_email": "Format d'e-mail invalide.", "registered": "Vous êtes déjà inscrit.",
+        "orders_unregistered": "Inscrivez-vous d'abord dans le bot. Appuyez sur /start.",
+        "added_to_cart": "Ajouté au panier.",
         "congratulations": "Félicitations ! Vous êtes inscrit.", "site": "Site du magasin",
         "menu_catalog": "📦 Catalogue", "menu_search": "🔎 Recherche", "menu_cart": "🛒 Panier",
         "menu_orders": "📋 Commandes", "menu_delivery": "🚚 Livraison", "menu_support": "🆘 Aide",
@@ -107,11 +125,13 @@ BOT_TEXT = {
     },
     "es": {
         "language": "Elige el idioma:", "welcome_registered": "¡Bienvenido! Ya estás registrado.",
-        "welcome": "¡Bienvenido al bot de Apple Store!\n\nPara registrarte: Nombre|email real",
+        "welcome": "¡Bienvenido al bot de Apple Store!\n\nLa cuenta se crea por Telegram. No se pide email.",
         "help": "Comandos:\n/catalog — catálogo\n/language — cambiar idioma\n/site — sitio web",
         "catalog": "Catálogo de la tienda", "empty": "Todavía no hay productos.", "not_found": "No se encontraron productos.",
         "previous": "Anterior", "next": "Siguiente", "all": "Todos los productos", "back": "Volver a los resultados",
         "invalid_email": "Formato de email no válido.", "registered": "Ya estás registrado.",
+        "orders_unregistered": "Regístrate primero en el bot. Pulsa /start.",
+        "added_to_cart": "Añadido al carrito.",
         "congratulations": "¡Felicitaciones! Ya estás registrado.", "site": "Sitio de la tienda",
         "menu_catalog": "📦 Catálogo", "menu_search": "🔎 Buscar", "menu_cart": "🛒 Carrito",
         "menu_orders": "📋 Pedidos", "menu_delivery": "🚚 Entrega", "menu_support": "🆘 Soporte",
@@ -143,15 +163,20 @@ def setup_django():
 setup_django()
 
 
-def profile_has_telegram_fields():
-    try:
-        from django.db import connection
+_TELEGRAM_FIELDS_OK = None
 
-        with connection.cursor() as cursor:
-            cursor.execute("PRAGMA table_info(store_profile)")
-            columns = [row[1] for row in cursor.fetchall()]
-            required = {"telegram_chat_id", "telegram_username", "registration_source"}
-            return required.issubset(columns)
+
+def profile_has_telegram_fields():
+    global _TELEGRAM_FIELDS_OK
+    if _TELEGRAM_FIELDS_OK is not None:
+        return _TELEGRAM_FIELDS_OK
+    try:
+        from store.models import Profile
+
+        field_names = {field.name for field in Profile._meta.get_fields()}
+        required = {"telegram_chat_id", "telegram_username", "registration_source"}
+        _TELEGRAM_FIELDS_OK = required.issubset(field_names)
+        return _TELEGRAM_FIELDS_OK
     except Exception:
         return False
 
@@ -362,13 +387,17 @@ def handle_callback_query(callback_query):
         code = data.split(":", 1)[1]
         if code in BOT_TEXT:
             LANGUAGE_STATE[chat_id] = code
-        text = BOT_TEXT[bot_lang(chat_id)]["language"]
-        keyboard = main_menu_keyboard(chat_id)
+        send_message(
+            chat_id,
+            BOT_TEXT[bot_lang(chat_id)]["language"],
+            main_menu_keyboard(chat_id),
+        )
+        return
     elif data.startswith("cart_add:"):
         product_id = int(data.split(":", 1)[1])
         cart = CART_STATE.setdefault(chat_id, {})
         cart[product_id] = cart.get(product_id, 0) + 1
-        text = "✅ " + ("Savatga qo‘shildi." if bot_lang(chat_id) == "uz" else "Added to cart.")
+        text = "✅ " + BOT_TEXT[bot_lang(chat_id)]["added_to_cart"]
         keyboard = {"inline_keyboard": [[{"text": BOT_TEXT[bot_lang(chat_id)]["menu_cart"], "callback_data": "cart_view"}]]}
     elif data == "cart_view":
         text = format_cart(chat_id)
@@ -396,23 +425,9 @@ def create_user_from_telegram(chat_id, username, first_name, email=None):
         return None, "База ещё не обновлена. Сначала запустите миграцию в проекте: py manage.py migrate"
 
     User = get_user_model()
-    if email is not None:
-        email = email.strip()
-        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
-            return None, "Email manzili noto'g'ri formatda. Haqiqiy email manzilingizni kiriting."
-        email_domain = email.rsplit("@", 1)[1].lower()
-        if email_domain in {"example.com", "example.org", "example.net"}:
-            return None, "Bu faqat namuna email. Iltimos, o'zingizning haqiqiy email manzilingizni kiriting."
-        if User.objects.filter(email__iexact=email).exists():
-            existing = User.objects.filter(email__iexact=email).first()
-            profile = Profile.objects.filter(user=existing).first()
-            if profile is not None and profile.telegram_chat_id == int(chat_id):
-                return existing, "Siz allaqon ro'yxatdan o'tgansiz."
-            return None, "Bu email manzili allaqon ro'yxatdan o'tgan."
-
     existing_profile = Profile.objects.filter(telegram_chat_id=int(chat_id)).first()
     if existing_profile is not None:
-        return existing_profile.user, "Siz allaqon ro'yxatdan o'tgansiz."
+        return existing_profile.user, "Siz allaqachon ro'yxatdan o'tgansiz."
 
     normalized = (username or first_name or f"user{chat_id}").strip()
     normalized = re.sub(r"[^a-zA-Z0-9_]+", "", normalized)[:30] or f"user{chat_id}"
@@ -424,16 +439,11 @@ def create_user_from_telegram(chat_id, username, first_name, email=None):
         username_value = f"{base_username}{counter}"
         counter += 1
 
-    safe_email = email or f"{username_value}@telegram.local"
+    safe_email = f"{username_value}@telegram.local"
     user, created = User.objects.get_or_create(
         username=username_value,
         defaults={"email": safe_email, "first_name": first_name or "", "is_active": True},
     )
-
-    if email and user.email != email:
-        user.email = email
-        user.first_name = user.first_name or (first_name or "")
-        user.save(update_fields=("email", "first_name"))
 
     profile = Profile.objects.filter(user=user).first()
     if profile is None:
@@ -457,7 +467,7 @@ def format_orders(chat_id):
     t = BOT_TEXT[bot_lang(chat_id)]
     profile = Profile.objects.filter(telegram_chat_id=chat_id).first()
     if profile is None:
-        return t["registered"]
+        return t["orders_unregistered"]
     orders = Order.objects.filter(user=profile.user).prefetch_related("items").order_by("-created_at")[:10]
     if not orders:
         labels = {"uz": "Buyurtmalar yo‘q.", "ru": "Заказов нет.", "en": "No orders.", "fr": "Aucune commande.", "es": "No hay pedidos."}
@@ -523,16 +533,19 @@ def handle_message(message):
     reply_markup = None
     t = BOT_TEXT[bot_lang(chat_id)]
     if command == "/start":
-        from store.models import Profile
-
-        profile = Profile.objects.filter(telegram_chat_id=chat_id).first()
-        if profile is not None:
-            response, catalog_markup = catalog_page(chat_id, intro=t["welcome_registered"])
-            send_message(chat_id, response, catalog_markup)
-            send_message(chat_id, t["language"], main_menu_keyboard(chat_id))
+        user, status = create_user_from_telegram(
+            chat_id,
+            chat.get("username") or "",
+            chat.get("first_name") or "",
+        )
+        if user is None:
+            send_message(chat_id, status)
             return
-        response = t["welcome"]
-        reply_markup = main_menu_keyboard(chat_id)
+        intro = t["welcome_registered"] if status != "ok" else t["congratulations"]
+        response, catalog_markup = catalog_page(chat_id, intro=intro)
+        send_message(chat_id, response, catalog_markup)
+        send_message(chat_id, t["language"], main_menu_keyboard(chat_id))
+        return
     elif command in {"/language", "/lang"}:
         response = t["language"]
         reply_markup = language_keyboard()
@@ -592,20 +605,6 @@ def handle_message(message):
             response = t["language"]
             reply_markup = language_keyboard()
         else:
-            if "|" in text:
-                parts = [item.strip() for item in text.split("|", 1)]
-                if len(parts) == 2 and parts[0] and parts[1]:
-                    first_name, email = parts
-                    user, status = create_user_from_telegram(chat_id, chat.get("username") or first_name, first_name, email)
-                    if status != "ok":
-                        send_message(chat_id, status)
-                        return
-                    if user is None:
-                        send_message(chat_id, t["registered"])
-                        return
-                    response, reply_markup = catalog_page(chat_id, intro=f"{t['congratulations']} {user.first_name or first_name}")
-                    send_message(chat_id, response, reply_markup)
-                    return
             response, reply_markup = catalog_page(chat_id, query=text)
 
     send_message(chat_id, response, reply_markup)

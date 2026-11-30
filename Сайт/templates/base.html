@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f5f7">
   <title>{% block title %}{% trans "Apple — o'zingizga mosini toping" %}{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'store/site.css' %}?v=7">
+  <link rel="stylesheet" href="{% static 'store/site.css' %}?v=8">
   <link rel="stylesheet" href="{% static 'store/auth.css' %}?v=5">
 </head>
 <body>
@@ -39,7 +39,7 @@
             {% endfor %}
           </select>
         </form>
-        {% if user.is_authenticated %}{% with profile=user.profiles.first %}
+        {% if user.is_authenticated %}{% with profile=user.profile %}
         <a class="nav-account-link nav-account-button" href="{% url 'profile' %}" aria-label="{% trans 'Hisobimga o‘tish' %}" title="{% trans 'Hisobimga o‘tish' %}">
           {% if profile and profile.avatar %}
             <img class="nav-avatar" src="{{ profile.avatar.url }}" alt="{% trans 'Foydalanuvchi rasmi' %}">
@@ -70,7 +70,7 @@
   {% endif %}
   <main>{% block content %}{% endblock %}</main>
   <footer class="site-footer" id="support">
-    <div class="footer-inner"><p>{% trans 'Apple mahsulotlari. Katta g\u2019oyalar uchun.' %}</p><div><a href="{% url 'home' %}">Apple</a><span>© 2026 Apple. {% trans 'Barcha huquqlar himoyalangan.' %}</span></div></div>
+    <div class="footer-inner"><p>{% trans 'Apple mahsulotlari. Katta g\u2019oyalar uchun.' %}</p><div><a href="{% url 'home' %}">Apple Store</a><span>© 2026 Apple Store. {% trans 'Barcha huquqlar himoyalangan.' %} {% trans "O‘quv loyihasi; Apple Inc. bilan bog‘liq emas." %}</span></div></div>
   </footer>
   <script src="{% static 'store/site.js' %}?v=2" defer></script>
 </body>

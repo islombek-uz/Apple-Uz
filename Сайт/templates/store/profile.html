@@ -15,7 +15,7 @@
       <div class="account-identity">
         <p class="eyebrow">{% trans 'Apple hisobi' %}</p>
         <h1 class="account-title">{{ request.user.username }}</h1>
-        <p class="account-email">{{ request.user.email|default:"{% trans 'Email ko‘rsatilmagan' %}" }}</p>
+        <p class="account-email">{% if request.user.email %}{{ request.user.email }}{% else %}{% trans 'Email ko‘rsatilmagan' %}{% endif %}</p>
         <p class="account-meta"><span class="account-meta-dot" aria-hidden="true"></span>{% trans 'A’zo bo‘lgan:' %} {{ request.user.date_joined|date:"j E Y" }}</p>
       </div>
     </div>
@@ -45,9 +45,8 @@
       <div class="account-email-row">
         <div>
           <span class="account-row-label">{% trans 'Email manzili' %}</span>
-          <strong>{{ request.user.email|default:"{% trans 'Ko‘rsatilmagan' %}" }}</strong>
+          <strong>{% if request.user.email %}{{ request.user.email }}{% else %}{% trans 'Ko‘rsatilmagan' %}{% endif %}</strong>
         </div>
-        <a class="text-button" href="{% url 'change_email' %}">{% trans 'Emailni o‘zgartirish' %}</a>
       </div>
 
       <form class="auth-form account-form" method="post" enctype="multipart/form-data" novalidate>

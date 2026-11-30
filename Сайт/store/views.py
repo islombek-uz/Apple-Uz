@@ -5,15 +5,15 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
+from django.core.cache import cache
 from django.core.mail import send_mail
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.utils import timezone
+from django.views.decorators.http import require_POST
 
 from .forms import (
     CheckoutForm,
-    EmailChangeForm,
     LoginForm,
     PasswordResetCodeForm,
     PasswordResetRequestForm,
@@ -33,35 +33,83 @@ from .models import (
 
 User = get_user_model()
 
+CODE_PURPOSE_REGISTER = "register"
+CODE_PURPOSE_PASSWORD = "password_reset"
 
-def _send_code_to_email(user, recipient, subject, purpose):
+
+class CodeRateLimited(Exception):
+    pass
+
+
+def _client_ip(request):
+    forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.META.get("REMOTE_ADDR", "") or "unknown"
+
+
+def _rate_limited(key, limit, window_seconds):
+    count = cache.get(key, 0)
+    if count >= limit:
+        return True
+    cache.set(key, count + 1, window_seconds)
+    return False
+
+
+def _enforce_code_send_limit(request, recipient):
+    email_key = f"code-email:{recipient.strip().casefold()}"
+    ip_key = f"code-ip:{_client_ip(request)}"
+    if _rate_limited(email_key, 1, 60) or _rate_limited(ip_key, 5, 3600):
+        raise CodeRateLimited()
+
+
+def _send_code_to_email(user, recipient, subject, purpose_label, purpose_key, request=None):
+    if request is not None:
+        _enforce_code_send_limit(request, recipient)
     profile = get_profile_for_user(user)
     activation_code = str(secrets.randbelow(900000) + 100000)
     send_mail(
         subject=subject,
         message=(
             f"Salom {user.username}!\n\n"
-            f"{purpose} uchun kodingiz: {activation_code}\n"
+            f"{purpose_label} uchun kodingiz: {activation_code}\n"
             "Kod 10 daqiqa davomida amal qiladi."
         ),
         from_email=settings.DEFAULT_FROM_EMAIL,
         recipient_list=[recipient],
         fail_silently=False,
     )
-    profile.activation_code = activation_code
-    profile.code_created_at = timezone.now()
-    profile.code_attempts = 0
+    profile.set_activation_code(activation_code, purpose_key)
     profile.save(
-        update_fields=("activation_code", "code_created_at", "code_attempts")
+        update_fields=(
+            "activation_code",
+            "code_purpose",
+            "code_created_at",
+            "code_attempts",
+        )
     )
 
 
-def _send_verification_code(user):
+def _send_verification_code(user, request=None):
     _send_code_to_email(
         user,
         user.email,
         "Apple Store hisobini tasdiqlash",
         "Hisobni tasdiqlash",
+        CODE_PURPOSE_REGISTER,
+        request=request,
+    )
+
+
+def _clear_code(profile):
+    profile.clear_activation_code()
+    profile.save(
+        update_fields=(
+            "activation_code",
+            "code_purpose",
+            "code_created_at",
+            "code_attempts",
+        )
     )
 
 
@@ -91,11 +139,6 @@ def home(request):
     )
 
 
-def github_guide(request):
-    return render(request, "store/github_guide.html")
-
-
-@login_required(login_url="login")
 def product_detail(request, slug):
     product = get_object_or_404(
         Product.objects.select_related("category"), slug=slug
@@ -110,9 +153,14 @@ def register_page(request):
     form = RegisterForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         user = form.save()
-        notify_registration_to_admin(user, source="site")
         try:
-            _send_verification_code(user)
+            _send_verification_code(user, request=request)
+        except CodeRateLimited:
+            user.delete()
+            messages.error(
+                request,
+                "Kod yuborish limiti tugadi. Bir daqiqadan so‘ng qayta urinib ko‘ring.",
+            )
         except Exception:
             user.delete()
             messages.error(
@@ -120,6 +168,7 @@ def register_page(request):
                 "Tasdiqlash xatini yuborib bo‘lmadi. Email sozlamalarini tekshirib, qayta urinib ko‘ring.",
             )
         else:
+            notify_registration_to_admin(user, source="site")
             request.session["verify_email"] = user.email
             messages.info(request, "Email manzilingizga tasdiqlash kodi yuborildi.")
             return redirect("verify_code")
@@ -142,7 +191,12 @@ def verify_code_page(request):
 
     if request.method == "POST" and request.POST.get("action") == "resend":
         try:
-            _send_verification_code(user)
+            _send_verification_code(user, request=request)
+        except CodeRateLimited:
+            messages.error(
+                request,
+                "Yangi kodni hozircha yuborib bo‘lmaydi. Biroz kutib, qayta urinib ko‘ring.",
+            )
         except Exception:
             messages.error(request, "Yangi kod yuborilmadi. Email sozlamalarini tekshiring.")
         else:
@@ -153,15 +207,12 @@ def verify_code_page(request):
             messages.error(request, "Urinishlar limiti tugadi. Yangi kod yuboring.")
         elif not profile.is_code_valid():
             messages.error(request, "Kod muddati tugagan. Yangi kod yuboring.")
-        elif secrets.compare_digest(profile.activation_code, form.cleaned_data["code"]):
+        elif profile.check_activation_code(
+            form.cleaned_data["code"], CODE_PURPOSE_REGISTER
+        ):
             user.is_active = True
             user.save(update_fields=("is_active",))
-            profile.activation_code = ""
-            profile.code_created_at = None
-            profile.code_attempts = 0
-            profile.save(
-                update_fields=("activation_code", "code_created_at", "code_attempts")
-            )
+            _clear_code(profile)
             request.session.pop("verify_email", None)
             login(request, user, backend="django.contrib.auth.backends.ModelBackend")
             messages.success(request, "Hisobingiz faollashtirildi. Xush kelibsiz!")
@@ -180,7 +231,6 @@ def verify_code_page(request):
         {
             "form": form,
             "email": email,
-            "debug_code": profile.activation_code if settings.DEBUG else "",
         },
     )
 
@@ -192,7 +242,12 @@ def resend_verification_page(request):
         user = User.objects.filter(email__iexact=email, is_active=False).first()
         if user is not None:
             try:
-                _send_verification_code(user)
+                _send_verification_code(user, request=request)
+            except CodeRateLimited:
+                messages.error(
+                    request,
+                    "Kod yuborish limiti tugadi. Biroz kutib, qayta urinib ko‘ring.",
+                )
             except Exception:
                 messages.error(
                     request,
@@ -220,91 +275,6 @@ def resend_verification_page(request):
     )
 
 
-@login_required(login_url="login")
-def change_email_page(request):
-    form = EmailChangeForm(request.POST or None, user=request.user)
-    if request.method == "POST" and form.is_valid():
-        new_email = form.cleaned_data["email"]
-        try:
-            _send_code_to_email(
-                request.user,
-                new_email,
-                "Apple Store email manzilini tasdiqlash",
-                "Yangi email manzilini tasdiqlash",
-            )
-        except Exception:
-            messages.error(request, "Tasdiqlash kodi yuborilmadi. Email sozlamalarini tekshiring.")
-        else:
-            request.session["pending_email"] = new_email
-            request.session["email_change_user_id"] = request.user.pk
-            messages.info(request, "Yangi email manzilingizga tasdiqlash kodi yuborildi.")
-            return redirect("verify_email_change")
-
-    return render(request, "store/change_email.html", {"form": form})
-
-
-@login_required(login_url="login")
-def verify_email_change_page(request):
-    pending_email = request.session.get("pending_email")
-    if (
-        not pending_email
-        or request.session.get("email_change_user_id") != request.user.pk
-    ):
-        request.session.pop("pending_email", None)
-        request.session.pop("email_change_user_id", None)
-        return redirect("change_email")
-
-    profile = get_profile_for_user(request.user)
-    form = VerificationCodeForm(request.POST or None)
-
-    if request.method == "POST" and request.POST.get("action") == "resend":
-        try:
-            _send_code_to_email(
-                request.user,
-                pending_email,
-                "Apple Store email manzilini tasdiqlash",
-                "Yangi email manzilini tasdiqlash",
-            )
-        except Exception:
-            messages.error(request, "Yangi kod yuborilmadi. Email sozlamalarini tekshiring.")
-        else:
-            messages.success(request, "Yangi tasdiqlash kodi yuborildi.")
-        form = VerificationCodeForm()
-    elif request.method == "POST" and form.is_valid():
-        if profile.code_attempts >= profile.MAX_CODE_ATTEMPTS:
-            messages.error(request, "Urinishlar limiti tugadi. Yangi kod yuboring.")
-        elif not profile.is_code_valid():
-            messages.error(request, "Kod muddati tugagan. Yangi kod yuboring.")
-        elif secrets.compare_digest(profile.activation_code, form.cleaned_data["code"]):
-            if User.objects.filter(email__iexact=pending_email).exclude(
-                pk=request.user.pk
-            ).exists():
-                messages.error(request, "Bu email manzili boshqa hisobda ishlatilmoqda.")
-                return redirect("change_email")
-            request.user.email = pending_email
-            request.user.save(update_fields=("email",))
-            profile.activation_code = ""
-            profile.code_created_at = None
-            profile.code_attempts = 0
-            profile.save(
-                update_fields=("activation_code", "code_created_at", "code_attempts")
-            )
-            request.session.pop("pending_email", None)
-            request.session.pop("email_change_user_id", None)
-            messages.success(request, "Email manzilingiz muvaffaqiyatli yangilandi.")
-            return redirect("profile")
-        else:
-            profile.code_attempts += 1
-            profile.save(update_fields=("code_attempts",))
-            messages.error(request, "Tasdiqlash kodi noto‘g‘ri.")
-
-    return render(
-        request,
-        "store/verify_code.html",
-        {"form": form, "email": pending_email, "email_change": True},
-    )
-
-
 def password_reset_request_page(request):
     if request.method == "POST":
         form = PasswordResetRequestForm(request.POST)
@@ -319,6 +289,8 @@ def password_reset_request_page(request):
                         user.email,
                         "Apple Store parolni tiklash",
                         "Parolni tiklash",
+                        CODE_PURPOSE_PASSWORD,
+                        request=request,
                     )
                 except Exception:
                     pass
@@ -359,6 +331,8 @@ def password_reset_verify_page(request):
                     user.email,
                     "Apple Store parolni tiklash",
                     "Parolni tiklash",
+                    CODE_PURPOSE_PASSWORD,
+                    request=request,
                 )
             except Exception:
                 pass
@@ -370,12 +344,11 @@ def password_reset_verify_page(request):
     elif request.method == "POST" and form.is_valid():
         if (
             user is None
-            or
-            profile is None
+            or profile is None
             or profile.code_attempts >= profile.MAX_CODE_ATTEMPTS
             or not profile.is_code_valid()
-            or not secrets.compare_digest(
-                profile.activation_code, form.cleaned_data["code"]
+            or not profile.check_activation_code(
+                form.cleaned_data["code"], CODE_PURPOSE_PASSWORD
             )
         ):
             if profile is not None and profile.code_attempts < profile.MAX_CODE_ATTEMPTS:
@@ -385,12 +358,7 @@ def password_reset_verify_page(request):
         else:
             user.set_password(form.cleaned_data["new_password1"])
             user.save(update_fields=("password",))
-            profile.activation_code = ""
-            profile.code_created_at = None
-            profile.code_attempts = 0
-            profile.save(
-                update_fields=("activation_code", "code_created_at", "code_attempts")
-            )
+            _clear_code(profile)
             request.session.pop("password_reset_email", None)
             messages.success(request, "Parolingiz yangilandi. Yangi parol bilan kiring.")
             return redirect("login")
@@ -437,6 +405,15 @@ def profile_page(request):
 def login_page(request):
     if request.user.is_authenticated:
         return redirect("home")
+
+    login_key = f"login-ip:{_client_ip(request)}"
+    if request.method == "POST" and _rate_limited(login_key, 20, 900):
+        form = LoginForm(request, data=request.POST)
+        messages.error(
+            request,
+            "Kirish urinishlari limiti tugadi. 15 daqiqadan so‘ng qayta urinib ko‘ring.",
+        )
+        return render(request, "store/login.html", {"form": form}, status=429)
 
     form = LoginForm(request, data=request.POST or None)
     if request.method == "POST" and form.is_valid():
@@ -585,6 +562,8 @@ def checkout_page(request):
     messages.success(request, f"Buyurtma #{order.pk} saqlandi. To‘lov demo rejimida simulyatsiya qilindi.")
     return redirect("cart")
 
+
+@require_POST
 def logout_page(request):
     logout(request)
     messages.info(request, "Hisobingizdan chiqdingiz.")

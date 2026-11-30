@@ -52,9 +52,15 @@ class RegisterForm(UserCreationForm):
 
     def clean_email(self):
         email = self.cleaned_data["email"].strip()
-        if User.objects.filter(email__iexact=email).exists():
+        if User.objects.filter(email__iexact=email, is_active=True).exists():
             raise forms.ValidationError(_("Bu email manzili allaqachon ro‘yxatdan o‘tgan."))
         return email
+
+    def _post_clean(self):
+        email = self.cleaned_data.get("email")
+        if email:
+            User.objects.filter(email__iexact=email, is_active=False).delete()
+        super()._post_clean()
 
     def save(self, commit=True):
         user = super().save(commit=False)
@@ -138,7 +144,21 @@ class ProfileAvatarForm(forms.ModelForm):
             self.fields["phone"].initial = self.instance.phone
             self.fields["bio"].initial = self.instance.bio
 
+    def clean_avatar(self):
+        avatar = self.cleaned_data.get("avatar")
+        if avatar and getattr(avatar, "size", 0) > 2 * 1024 * 1024:
+            raise forms.ValidationError(_("Rasm hajmi 2 MB dan oshmasin."))
+        return avatar
+
     def save(self, commit=True):
+        old_name = ""
+        if self.instance.pk:
+            old_name = (
+                Profile.objects.filter(pk=self.instance.pk)
+                .values_list("avatar", flat=True)
+                .first()
+                or ""
+            )
         profile = super().save(commit=False)
         profile.first_name = self.cleaned_data.get("first_name", "").strip()
         profile.last_name = self.cleaned_data.get("last_name", "").strip()
@@ -149,6 +169,12 @@ class ProfileAvatarForm(forms.ModelForm):
             profile.avatar = ""
         if commit:
             profile.save()
+            new_name = profile.avatar.name if profile.avatar else ""
+            if old_name and old_name != new_name:
+                from django.core.files.storage import default_storage
+
+                if default_storage.exists(old_name):
+                    default_storage.delete(old_name)
         return profile
 
 
@@ -190,27 +216,6 @@ class CheckoutForm(forms.Form):
         max_length=500,
         widget=forms.Textarea(attrs={"class": "auth-input", "rows": 2, "placeholder": "Buyurtma haqida qo'shimcha ma'lumot"}),
     )
-
-
-class EmailChangeForm(forms.Form):
-    email = forms.EmailField(
-        label=_("Yangi email manzili"),
-        widget=forms.EmailInput(
-            attrs={"class": "auth-input", "autocomplete": "email"}
-        ),
-    )
-
-    def __init__(self, *args, user, **kwargs):
-        self.user = user
-        super().__init__(*args, **kwargs)
-
-    def clean_email(self):
-        email = self.cleaned_data["email"].strip()
-        if email.casefold() == (self.user.email or "").casefold():
-            raise forms.ValidationError(_("Bu email manzili hisobingizda allaqachon ishlatilmoqda."))
-        if User.objects.filter(email__iexact=email).exclude(pk=self.user.pk).exists():
-            raise forms.ValidationError(_("Bu email manzili allaqachon ro‘yxatdan o‘tgan."))
-        return email
 
 
 class PasswordResetRequestForm(forms.Form):
