@@ -32,14 +32,22 @@ function renderBagCount() {
 
 for (const button of document.querySelectorAll('.add-to-bag')) {
   button.addEventListener('click', () => {
+    const productId = Number(button.dataset.productId);
+    if (!Number.isSafeInteger(productId) || productId < 1) return;
+
     const items = readBag();
-    const existing = items.find((item) => String(item.id) === button.dataset.productId);
-    if (existing) existing.quantity += 1;
-    else items.push({ id: Number(button.dataset.productId), name: button.dataset.product, price: Number(button.dataset.price), quantity: 1 });
+    const existing = items.find((item) => Number(item.id) === productId);
+    if (existing) existing.quantity = Math.min(99, (Number(existing.quantity) || 0) + 1);
+    else items.push({ id: productId, name: button.dataset.product, price: Number(button.dataset.price), quantity: 1 });
+
     localStorage.setItem('apple-bag', JSON.stringify(items));
     renderBagCount();
     button.classList.add('added');
-    window.setTimeout(() => button.classList.remove('added'), 650);
+    button.setAttribute('aria-label', 'Savatga qo‘shildi');
+    window.setTimeout(() => {
+      button.classList.remove('added');
+      button.removeAttribute('aria-label');
+    }, 650);
   });
 }
 

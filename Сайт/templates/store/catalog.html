@@ -21,7 +21,7 @@
         {% if product.badge %}<span class="product-badge">{{ product.badge }}</span>{% endif %}
         <img src="{{ product.image_url }}" alt="{% blocktrans with name=product.name %}{{ name }} mahsulot surati{% endblocktrans %}" loading="lazy">
       </a>
-      <div class="product-info"><div><p class="product-category">{{ product.category }}</p><h2><a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a></h2><p class="product-tagline">{{ product.tagline }}</p></div><div class="product-buy"><strong>{{ product.price_display }} {% trans 'so‘m' %}</strong><button class="icon-buy add-to-bag" data-product="{{ product.name }}" data-price="{{ product.price }}" aria-label="{% blocktrans with name=product.name %}{{ name }} savatga qo‘shish{% endblocktrans %}">+</button></div></div>
+      <div class="product-info"><div><p class="product-category">{{ product.category }}</p><h2><a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a></h2><p class="product-tagline">{{ product.tagline }}</p></div><div class="product-buy"><strong>{{ product.price_display }} {% trans 'so‘m' %}</strong><button class="icon-buy add-to-bag" data-product-id="{{ product.pk }}" data-product="{{ product.name }}" data-price="{{ product.price }}" aria-label="{% blocktrans with name=product.name %}{{ name }} savatga qo‘shish{% endblocktrans %}">+</button></div></div>
     </article>
     {% endfor %}
   </div>
