@@ -401,7 +401,36 @@ def handle_callback_query(callback_query):
         keyboard = {"inline_keyboard": [[{"text": BOT_TEXT[bot_lang(chat_id)]["menu_cart"], "callback_data": "cart_view"}]]}
     elif data == "cart_view":
         text = format_cart(chat_id)
-        keyboard = {"inline_keyboard": [[{"text": BOT_TEXT[bot_lang(chat_id)]["menu_cart"], "callback_data": "cart_view"}]]}
+        keyboard = cart_keyboard(chat_id)
+    elif data.startswith("cart_increase:"):
+        product_id = int(data.split(":", 1)[1])
+        cart = CART_STATE.setdefault(chat_id, {})
+        cart[product_id] = min(99, cart.get(product_id, 0) + 1)
+        text = format_cart(chat_id)
+        keyboard = cart_keyboard(chat_id)
+    elif data.startswith("cart_decrease:"):
+        product_id = int(data.split(":", 1)[1])
+        cart = CART_STATE.setdefault(chat_id, {})
+        quantity = cart.get(product_id, 0)
+        if quantity <= 1:
+            cart.pop(product_id, None)
+        else:
+            cart[product_id] = quantity - 1
+        text = format_cart(chat_id)
+        keyboard = cart_keyboard(chat_id)
+    elif data.startswith("cart_remove:"):
+        product_id = int(data.split(":", 1)[1])
+        CART_STATE.setdefault(chat_id, {}).pop(product_id, None)
+        text = format_cart(chat_id)
+        keyboard = cart_keyboard(chat_id)
+    elif data == "cart_checkout":
+        items = CART_STATE.get(chat_id, {})
+        if not items:
+            text = BOT_TEXT[bot_lang(chat_id)]["cart_empty"]
+            keyboard = cart_keyboard(chat_id)
+        else:
+            text = checkout_from_cart(chat_id)
+            keyboard = {"inline_keyboard": [[{"text": BOT_TEXT[bot_lang(chat_id)]["menu_catalog"], "callback_data": "catalog"}]]}
     else:
         return
 
@@ -415,6 +444,23 @@ def handle_callback_query(callback_query):
     if keyboard is not None:
         payload["reply_markup"] = keyboard
     api_request("editMessageText", payload)
+
+
+def cart_keyboard(chat_id):
+    items = CART_STATE.get(chat_id, {})
+    if not items:
+        return {"inline_keyboard": [[{"text": BOT_TEXT[bot_lang(chat_id)]["menu_catalog"], "callback_data": "catalog"}]]}
+
+    rows = []
+    for product_id, quantity in items.items():
+        rows.append([
+            {"text": "➖", "callback_data": f"cart_decrease:{product_id}"},
+            {"text": str(quantity), "callback_data": "cart_view"},
+            {"text": "➕", "callback_data": f"cart_increase:{product_id}"},
+            {"text": "🗑", "callback_data": f"cart_remove:{product_id}"},
+        ])
+    rows.append([{"text": "✅ " + ("Buyurtma berish" if bot_lang(chat_id) == "uz" else "Checkout"), "callback_data": "cart_checkout"}])
+    return {"inline_keyboard": rows}
 
 
 def create_user_from_telegram(chat_id, username, first_name, email=None):
@@ -488,12 +534,11 @@ def format_orders(chat_id):
     return "\n".join(lines)
 
 
-def format_cart(chat_id):
+def format_cart(chat_id, detailed=False):
     t = BOT_TEXT[bot_lang(chat_id)]
     items = CART_STATE.get(chat_id, {})
     if not items:
-        site_url = os.environ.get("SITE_URL", "http://127.0.0.1:8000").rstrip("/")
-        return f"{t['cart_empty']}\n🌐 {site_url}/cart/"
+        return t["cart_empty"]
 
     from store.models import Product
 
@@ -504,9 +549,12 @@ def format_cart(chat_id):
         if product:
             subtotal = product.price * quantity
             total += subtotal
-            lines.append(f"• {html.escape(product.name)} × {quantity} — {subtotal:,} so'm")
-    lines.append(f"<b>Jami: {total:,} so'm</b>")
-    lines.append(f"🌐 {os.environ.get('SITE_URL', 'http://127.0.0.1:8000').rstrip('/')}/cart/")
+            if detailed:
+                lines.append(f"• {html.escape(product.name)} × {quantity} — {subtotal:,} so'm")
+            else:
+                lines.append(f"• {html.escape(product.name)} × {quantity}")
+    if detailed:
+        lines.append(f"<b>Jami: {total:,} so'm</b>")
     return "\n".join(lines)
 
 
@@ -562,8 +610,8 @@ def handle_message(message):
         response = format_orders(chat_id)
         reply_markup = main_menu_keyboard(chat_id)
     elif command == "/cart":
-        response = format_cart(chat_id)
-        reply_markup = main_menu_keyboard(chat_id)
+        response = format_cart(chat_id, detailed=True)
+        reply_markup = cart_keyboard(chat_id)
     elif command == "/delivery":
         response = t["delivery_text"]
         reply_markup = main_menu_keyboard(chat_id)
@@ -608,6 +656,50 @@ def handle_message(message):
             response, reply_markup = catalog_page(chat_id, query=text)
 
     send_message(chat_id, response, reply_markup)
+
+
+def checkout_from_cart(chat_id):
+    from django.db import transaction
+    from store.models import Order, OrderItem, Product, Profile
+
+    items = CART_STATE.get(chat_id, {})
+    if not items:
+        return BOT_TEXT[bot_lang(chat_id)]["cart_empty"]
+
+    profile = Profile.objects.filter(telegram_chat_id=chat_id).first()
+    if profile is None:
+        return BOT_TEXT[bot_lang(chat_id)]["orders_unregistered"]
+
+    products = {product.pk: product for product in Product.objects.filter(pk__in=items.keys())}
+    if len(products) != len(items):
+        return BOT_TEXT[bot_lang(chat_id)]["not_found"]
+
+    total = sum(products[product_id].price * quantity for product_id, quantity in items.items())
+    with transaction.atomic():
+        order = Order.objects.create(
+            user=profile.user,
+            first_name=profile.first_name or profile.user.first_name or profile.user.username,
+            last_name=profile.last_name,
+            email=profile.user.email or f"{profile.user.username}@telegram.local",
+            phone=profile.phone,
+            address="",
+            payment_method="cash",
+            total_price=total,
+            status="pending",
+        )
+        OrderItem.objects.bulk_create([
+            OrderItem(
+                order=order,
+                product=products[product_id],
+                product_name=products[product_id].name,
+                product_price=products[product_id].price,
+                quantity=quantity,
+            )
+            for product_id, quantity in items.items()
+        ])
+
+    CART_STATE.pop(chat_id, None)
+    return f"✅ Buyurtma #{order.pk} qabul qilindi\nJami: {total:,} so'm\nHolat: kutilmoqda"
 
 
 def main():
